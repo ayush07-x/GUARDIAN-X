@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GUARDIAN-X | Intelligent Safety Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=43.0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#02060d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="assets/command-ui.css?v=43.0">
+<link rel="stylesheet" href="assets/response-center.css?v=43.0">
+<link rel="stylesheet" href="assets/fleet-center.css?v=43.0">
+<link rel="icon" href="assets/guardian-x-brand-v31.png" type="image/png">
+<link rel="stylesheet" href="assets/premium-ui.css?v=43.0">
+<link rel="stylesheet" href="assets/operations-ui.css?v=43.0">
+<link rel="stylesheet" href="assets/overview-v36.css?v=43.0">
+<link rel="stylesheet" href="assets/spatial-v37.css?v=43.0">
+<link rel="stylesheet" href="assets/billing-v38.css?v=43.0">
+<link rel="stylesheet" href="assets/customer-home-v39.css?v=43.0">
+<link rel="stylesheet" href="assets/safety-v41.css?v=43.0">
+<link rel="stylesheet" href="assets/experience-v42.css?v=43.0">
+<link rel="stylesheet" href="assets/customer-ux-v43.css?v=43.0">
+</head>
+<body>
+<div id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <div class="auth-brand-lockup"><img src="assets/guardian-x-brand-v31.png?v=14.0" alt="GUARDIAN-X shield and flame X mark"><div><strong>GUARDIAN-X</strong><span>DETECT · VERIFY · GUIDE · CONNECT</span><small>A Local-First Safety Platform</small></div></div>
+    <span class="section-kicker">SECURE PORTAL ACCESS</span>
+    <div class="auth-mode-tabs" role="tablist" aria-label="Login type">
+      <button type="button" class="auth-mode active" data-mode="customer" onclick="setLoginMode('customer')">CUSTOMER LOGIN</button>
+      <button type="button" class="auth-mode" data-mode="admin" onclick="setLoginMode('admin')">ADMIN / TEAM LOGIN</button>
+    </div>
+    <h1 id="authTitle">GUARDIAN-X CUSTOMER PORTAL</h1>
+    <p id="authDescription">Sign in to monitor your GUARDIAN-X site, devices, incidents and subscription status.</p>
+    <input autocomplete="username" aria-label="Login ID" id="webLoginEmail" class="settings-input" type="text" inputmode="email" placeholder="Customer Login ID">
+    <input autocomplete="current-password" aria-label="Password" id="webLoginPassword" class="settings-input" type="password" placeholder="Password">
+    <button class="primary-settings-btn" onclick="webLogin()">SIGN IN SECURELY</button>
+    <div class="auth-recovery-actions">
+      <button type="button" class="link-btn auth-recovery-btn" onclick="openRecoveryDialog()">FORGOT CUSTOMER ID / PASSWORD?</button>
+    </div>
+    <div id="webLoginMessage" class="settings-message">Customers use the Login ID issued by GUARDIAN-X Admin. Admin and Team members use the shared Staff portal with their own GUARDIAN-X Login ID.</div>
+  </div>
+</div>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand brand-premium">
+      <div class="brand-logo-lockup" aria-label="GUARDIAN-X official logo"><img src="assets/guardian-x-brand-v31.png?v=14.0" alt="GUARDIAN-X shield and flame X mark"><div><h1>GUARDIAN-<span>X</span></h1><p>DETECT · VERIFY · GUIDE · CONNECT</p><small>A Local-First Safety Platform</small></div></div>
+      <div class="brand-live-label"><span class="brand-live-dot"></span><div><b>HYBRID FIRE SAFETY COMMAND</b><small>LOCAL-FIRST · AI-ASSISTED · MULTI-SENSOR</small></div></div>
+    </div>
+    <div class="topbar-right">
+      <div class="system-pill"><span class="status-dot" id="topStatusDot"></span><span id="topStatus">SYSTEM ONLINE</span></div>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="system-pill user-pill" id="webUserPill">SIGNED OUT</div>
+      <button class="menu-btn" onclick="toggleSettingsDrawer()" aria-label="Open GUARDIAN-X menu">⋮</button>
+    </div>
+  </header>
+
+  <div id="settingsBackdrop" class="settings-backdrop hidden" onclick="closeSettingsDrawer()"></div>
+  <aside id="settingsDrawer" class="settings-drawer" aria-label="GUARDIAN-X configuration">
+    <div class="settings-head">
+      <div><span class="section-kicker">CONTROL CENTER</span><h2>GUARDIAN-X SETTINGS</h2><p>Keep the live dashboard clean. Advanced configuration stays here.</p></div>
+      <button class="settings-close" onclick="closeSettingsDrawer()">×</button>
+    </div>
+
+    <div class="settings-tabs"><button class="settings-tab active">CONTROL CENTER</button></div>
+
+    <section class="settings-card ai-card admin-only">
+      <div class="settings-card-title"><div><span class="section-kicker">MODEL ROUTER</span><h3>Admin AI Control Center</h3></div><span id="aiConfigBadge" class="config-badge">LOCAL FALLBACK</span></div>
+      <p class="settings-help">Configure Gemini from this dashboard — no Python edits for model, key, limits, or AI prompts. Emergency/SOS rules remain local and independent of cloud AI.</p>
+
+      <label class="field-label">ACTIVE ANALYSIS PROVIDER</label>
+      <select id="aiProvider" class="settings-select" onchange="updateProviderHelp()">
+        <option value="local">LOCAL ONLY · NO CLOUD AI</option>
+        <option value="gemini">GOOGLE GEMINI · OPTIONAL REPORT EXPLANATIONS</option>
+        <option value="openai">OPENAI · ADVANCED / POTENTIALLY PAID</option>
+      </select>
+      <small id="providerHelp" class="field-note">Local risk and emergency triggers always work. Provider/model switching changes explanations only, never fire detection or SOS.</small>
+      <div class="gx-provider-gemini">
+      <label class="field-label">GEMINI API KEY</label>
+      <div class="key-row"><input id="geminiApiKey" type="password" autocomplete="off" placeholder="Paste your Gemini API key"><button class="icon-btn" onclick="toggleApiKeyVisibility()">SHOW</button></div>
+      <div class="key-meta"><span id="apiKeyState">Not configured</span><button class="link-btn" onclick="clearGeminiKey()">CLEAR KEY</button></div>
+
+      <div class="gx-ai-info"><strong>Gemini model catalog</strong><span>Google lists free API tiers for selected models; access, quotas and billing depend on your Google AI Studio project. A model appearing in the API catalog does not mean it is free for your account.</span><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Official Gemini API pricing ↗</a></div>
+      <label class="field-label">PRIMARY GEMINI MODEL</label>
+      <select id="geminiModel" class="settings-select" onchange="showGeminiModelPolicy()">
+        <option value="gemini-3.8-flash">Gemini 3.8 Flash · documented stable</option>
+        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite · economical</option>
+        
+        <option value="gemini-flash-latest">AUTO ALIAS · may change without notice</option>
+      </select>
+      <div class="settings-two-col gx-model-manual"><div><label class="field-label">NEW MODEL ID (OPTIONAL)</label><input id="geminiCustomModel" class="settings-input" placeholder="gemini-..." autocomplete="off"></div><div><button class="secondary-settings-btn" type="button" onclick="applyCustomGeminiModel()">SELECT MODEL ID</button></div></div>
+      <small id="geminiModelPolicy" class="field-note">Model can be changed directly here; use REFRESH to discover Google model IDs.</small>
+
+      <label class="field-label">FALLBACK MODEL · AUTOMATIC RETRY</label>
+      <select id="geminiFallbackModel" class="settings-select" onchange="showGeminiModelPolicy()">
+        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite · free-tier reference</option>
+        <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+
+      </select>
+      <label class="gx-checkbox-line"><input type="checkbox" id="geminiFreePreference" checked onchange="showGeminiModelPolicy()"><span>Free-tier preference (reject models not in this build's documented free-tier list)</span></label>
+      <label class="gx-checkbox-line"><input type="checkbox" id="geminiAllowUnverified" onchange="showGeminiModelPolicy()"><span>Allow newly discovered / unverified models (explicit cost-risk opt-in)</span></label>
+      <p class="field-note">Free-tier preference cannot inspect your Google billing account or stop charges if billing is enabled. For a strict no-spend project, do not enable paid billing in Google AI Studio.</p>
+      <div class="settings-two-col">
+        <div><label class="field-label">THINKING</label><select id="geminiThinking" class="settings-select"><option value="low">LOW · FAST</option><option value="medium">MEDIUM · BALANCED</option><option value="high">HIGH · DEEP</option></select></div>
+        <div><label class="field-label">GUARDIAN-X DAILY REQUEST BUDGET</label><input id="geminiDailyLimit" class="settings-input" type="number" min="1" max="100" value="4"></div>
+      </div>
+      <label class="gx-checkbox-line"><input type="checkbox" id="geminiEnableExplanation" checked><span>AI-powered incident explanations (optional; emergency alerts stay local)</span></label>
+      <label class="gx-checkbox-line"><input type="checkbox" id="geminiEnableMaps"><span>Optional Gemini floor-plan assistance (uses quota; manual review always required)</span></label>
+      <details class="gx-ai-advanced"><summary>ADVANCED · EDIT AI BEHAVIOR WITHOUT CODE</summary>
+        <label class="field-label">INCIDENT EXPLANATION INSTRUCTIONS</label>
+        <textarea id="geminiAnalysisInstructions" class="settings-input" rows="3" maxlength="1000" placeholder="Example: Short, simple English; include immediate action and uncertainty."></textarea>
+        <label class="field-label">MAP ANALYSIS INSTRUCTIONS</label>
+        <textarea id="geminiMapInstructions" class="settings-input" rows="3" maxlength="1000" placeholder="Example: Prefer English floor labels; mark uncertain rooms for human review."></textarea>
+        <p class="field-note">Prompts only affect optional cloud summaries and map drafts. They cannot alter local fire/SOS detection thresholds or authorize sensor placement.</p>
+      </details>
+
+      </div>
+      <div class="gx-provider-openai">
+        <label class="field-label">OPENAI API KEY (ADMIN ONLY)</label>
+        <input id="openaiApiKey" class="settings-input" type="password" autocomplete="off" placeholder="sk-... · Leave blank to keep existing">
+        <label class="field-label">OPENAI MODEL ID</label>
+        <input id="openaiModel" class="settings-input" value="gpt-4.1-mini" placeholder="gpt-4.1-mini" autocomplete="off">
+        <button class="secondary-settings-btn" onclick="clearOpenAIKey()">CLEAR OPENAI KEY</button>
+      </div>
+      <div class="ai-status-box">
+        <div><span>STATUS</span><b id="aiLiveStatus">CHECKING…</b></div>
+        <div><span>MODEL</span><b id="aiLiveModel">--</b></div>
+        <div><span>USAGE</span><b id="aiUsage">--</b></div>
+      </div>
+
+      <div class="settings-actions"><button class="primary-settings-btn" onclick="saveAISettings()">SAVE CONFIGURATION</button><button class="secondary-settings-btn" onclick="testAIProviderConnection()">TEST SELECTED PROVIDER</button></div>
+      <button class="refresh-models-btn gx-model-discovery" onclick="refreshGeminiModels()">↻ REFRESH LIVE GEMINI MODELS</button>
+      <div id="aiSettingsMessage" class="settings-message">AI settings are ready.</div>
+    </section>
+
+    <section class="settings-card admin-center-card admin-only">
+      <div class="settings-card-title"><div><span class="section-kicker">ADMIN ONLY</span><h3>ADMIN CONTROL CENTER</h3></div><span id="adminRoleBadge" class="config-badge online">ADMIN</span></div>
+      <p class="settings-help">Business and deployment controls are protected by server-side role checks. Customers never receive this section.</p>
+      <div class="admin-center-tabs" role="tablist">
+        <button class="admin-tab active" data-admin-tab="business" onclick="switchAdminTab('business')">BUSINESS</button>
+        <button class="admin-tab" data-admin-tab="customers" onclick="switchAdminTab('customers')">CUSTOMERS</button>
+        <button class="admin-tab" data-admin-tab="recovery" onclick="switchAdminTab('recovery')">RECOVERY</button>
+        <button class="admin-tab" data-admin-tab="sites" onclick="switchAdminTab('sites')">SITES &amp; DEVICES</button>
+        <button class="admin-tab" data-admin-tab="system" onclick="switchAdminTab('system')">SYSTEM</button>
+      </div>
+      <div class="admin-control-groups">
+        <div class="admin-control-group" data-admin-panel="business"><span>BUSINESS OPERATIONS</span><div class="admin-grid"><button class="primary-settings-btn" onclick="loadAdminOverview()">REFRESH BUSINESS DATA</button><button class="secondary-settings-btn" onclick="createSubscriptionPackageFromWeb()">CREATE / UPDATE PLAN</button><button class="secondary-settings-btn" onclick="renewAnnualSubscriptionFromWeb()">RENEW 1 YEAR</button></div></div>
+        <div class="admin-control-group hidden" data-admin-panel="customers"><span>CUSTOMER ACCOUNTS</span><div class="admin-grid"><button class="primary-settings-btn" onclick="openAdminUserDialog()">ADD CUSTOMER</button><button class="secondary-settings-btn" onclick="openTeamMemberDialog()">ADD TEAM MEMBER</button><button class="secondary-settings-btn" onclick="manageTeamRole()">MANAGE STAFF ACCESS</button></div></div>
+        <div class="admin-control-group hidden" data-admin-panel="recovery"><span>ACCOUNT RECOVERY</span><div class="admin-grid"><button class="secondary-settings-btn" onclick="resetCustomerPassword()">RESET CUSTOMER PASSWORD</button><button class="secondary-settings-btn" onclick="showPasswordResetRequests()">OPEN RECOVERY REQUESTS</button></div></div>
+        <div class="admin-control-group hidden" data-admin-panel="sites"><span>SITES &amp; DEVICES</span><div class="admin-grid"><button class="secondary-settings-btn" onclick="createBuildingFromWeb()">CREATE SITE / BUILDING</button><button class="secondary-settings-btn" onclick="openDeviceRegistry()">DEVICE REGISTRY</button><button class="secondary-settings-btn" onclick="assignDeviceOwnerFromWeb()">ASSIGN DEVICE TO CUSTOMER</button></div>
+          <details class="gx-setup-details" open><summary>CONNECT NEW ESP32 HARDWARE</summary>
+          <p class="settings-help">1. Create a site and customer subscription. 2. Enter site ID and physical device ID. 3. Generate device credentials. 4. Paste the one-time token into firmware. No customer receives admin secrets.</p>
+          <div class="settings-two-col"><div><label class="field-label">SITE ID</label><input class="settings-input" id="hwBuildingId" placeholder="BLD-..."></div><div><label class="field-label">DEVICE ID</label><input class="settings-input" id="hwDeviceId" placeholder="GX-N01"></div><div><label class="field-label">CUSTOMER USER ID</label><input class="settings-input" id="hwCustomerId" type="number" placeholder="Optional"></div><div><label class="field-label">DEVICE NAME</label><input class="settings-input" id="hwDeviceName" placeholder="Main corridor"></div></div>
+          <div class="admin-grid"><button class="primary-settings-btn" onclick="provisionHardwareFromWeb()">GENERATE DEVICE PAIRING TOKEN</button><button class="secondary-settings-btn" onclick="listHardwareFromWeb()">VIEW CONNECTED HARDWARE</button><button class="secondary-settings-btn" onclick="rotateHardwareFromWeb()">ROTATE DEVICE TOKEN</button><button class="secondary-settings-btn" onclick="revokeHardwareFromWeb()">REVOKE DEVICE</button></div>
+          <p id="hardwareSetupMessage" class="settings-message">Separate, revocable credentials per physical device. Use HTTPS with certificate verification.</p>
+          <textarea id="hardwareOnceSecret" class="settings-input hidden" rows="3" readonly aria-label="One-time hardware pairing configuration"></textarea>
+          <button id="hardwareCopyButton" class="secondary-settings-btn hidden" onclick="copyHardwareOnceSecret()">COPY ONE-TIME CONFIGURATION</button>
+          <div id="hardwareRegistryPanel" class="admin-overview-panel hidden"></div>
+          </details></div>
+        <div class="admin-control-group hidden" data-admin-panel="system"><span>SYSTEM &amp; AUDIT</span><div class="admin-grid"><button class="secondary-settings-btn" onclick="showAdminAudit()">VIEW ADMIN AUDIT LOG</button></div></div>
+      </div>
+      <div class="settings-two-col">
+        <div><label class="field-label">DEVICE ID</label><input id="renameDeviceId" class="settings-input" placeholder="GX-N01"></div>
+        <div><label class="field-label">NEW DEVICE NAME</label><input id="renameDeviceName" class="settings-input" placeholder="Main Corridor Node"></div>
+      </div>
+      <button class="primary-settings-btn" onclick="renameDeviceFromWeb()">SAVE DEVICE NAME</button>
+      <div id="adminOverviewPanel" class="admin-overview-panel">Admin controls are protected by role-based access.</div>
+    </section>
+
+
+    <section class="settings-card notification-setup-card">
+      <div class="settings-card-title"><div><span class="section-kicker">PHONE ALERTS</span><h3>Notification settings</h3></div><span id="pushStatusBadge" class="config-badge">NOT ENABLED</span></div>
+      <p class="settings-help">Allow notifications on this device to receive incident updates. For Android alerts, sign in to the app and enable its alert monitor. Your Guardian X team handles server setup. Phone/network restrictions can affect delivery; local alarms work independently.</p>
+      <div class="admin-grid"><button class="primary-settings-btn" onclick="enableGuardianNotifications()">ENABLE PHONE ALERTS</button><button class="secondary-settings-btn" onclick="disableGuardianNotifications()">DISABLE THIS DEVICE</button></div>
+      <p id="pushStatusMessage" class="settings-message">Tap ENABLE PHONE ALERTS after login to request permission.</p>
+    </section>
+    <section class="settings-card architecture-card">
+      <div class="settings-card-title"><div><span class="section-kicker">ARCHITECTURE</span><h3>How AI is used</h3></div></div>
+      <div class="architecture-flow"><span>ESP32 SENSORS</span><i>→</i><span>LOCAL SAFETY ENGINE</span><i>→</i><span>SERVER + APP</span></div>
+      <p class="settings-help">Gemini is an assistive analysis layer for map interpretation and incident explanation. It is not the emergency trigger, and the dashboard continues in local mode if the API is unavailable.</p>
+    </section>
+
+    <div class="settings-footer"><span>GUARDIAN-X</span><span>DETECT · VERIFY · GUIDE · CONNECT</span></div>
+  </aside>
+
+  <main>
+    <section class="hero-row premium-hero">
+      <div class="hero-hud hud-a"></div><div class="hero-hud hud-b"></div><div class="hero-beam"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> LIVE FIRE-SAFETY CONSOLE <i class="signal-wave" aria-hidden="true"></i><b class="hero-mode" id="heroMode">LOCAL-FIRST</b></div>
+        <h2 id="event">WAITING FOR LIVE TELEMETRY</h2>
+        <p class="hero-message" id="message">Backend and telemetry are checked separately. Sensor values appear when a physical device or the clearly-labelled demo simulator is sending data.</p>
+        <div class="hero-meta">
+          <span><b>Action</b><em id="action">Monitoring</em></span>
+          <span><b>Device</b><em id="device">GUARDIAN-X NODE</em></span>
+          <span><b>Updated</b><em id="time">--</em></span>
+        </div>
+      </div>
+      <div class="risk-ring" id="confidenceRing"><strong id="score">--</strong><small>AI RISK<br>SCORE</small></div>
+    </section>
+
+    <section class="metrics-strip">
+      <div class="metric-chip blue"><span>SENSOR FUSION</span><b id="fusionStatus">WAITING</b></div>
+      <div class="metric-chip red"><span>PREDICTIVE RISK</span><b id="predictiveRisk">--</b></div>
+      <div class="metric-chip blue"><span>EDGE INFERENCE</span><b id="edgeStatus">STANDBY</b></div>
+      <div class="metric-chip green"><span>SENSOR HEALTH</span><b id="sensorHealth">WAITING</b></div>
+      <div class="metric-chip red"><span>INCIDENTS</span><b id="incidentCount">0</b></div>
+    </section>
+
+
+    <section id="adminKpis" class="portal-panel admin-only">
+      <div class="portal-head"><div><span class="section-kicker">ADMIN OVERVIEW</span><h3>Business Control Center</h3></div><button class="ghost-btn" onclick="loadAdminOverview()">↻ REFRESH</button></div>
+      <div class="admin-kpi-grid">
+        <div><span>TOTAL USERS</span><b id="adminUsersCount">0</b></div><div><span>TEAM MEMBERS</span><b id="adminTeamCount">0</b></div><div><span>CUSTOMERS</span><b id="adminCustomersCount">0</b></div><div><span>ACTIVE SUBSCRIPTIONS</span><b id="adminSubsCount">0</b></div><div><span>WITHOUT PLAN</span><b id="adminNoPlanCount">0</b></div><div><span>EXPIRING ≤30D</span><b id="adminExpiringCount">0</b></div><div><span>OPEN RECOVERY</span><b id="adminRecoveryCount">0</b></div><div><span>ANNUALISED PLAN VALUE</span><b id="adminAnnualValue">₹0</b></div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="main-column">
+        <div class="section-heading">
+          <div><span class="section-kicker">LIVE SENSOR DATA</span><h3>Environment &amp; Safety</h3></div>
+          <span class="live-badge"><i></i> STREAM</span>
+        </div>
+
+        <div class="sensor-grid">
+          <article class="sensor-card blue"><div class="sensor-icon">°C</div><div><span>Temperature</span><strong><b id="temp">--</b>°C</strong></div><small>Ambient condition</small></article>
+          <article class="sensor-card blue"><div class="sensor-icon">💧</div><div><span>Humidity</span><strong><b id="humidity">--</b>%</strong></div><small>Environment level</small></article>
+          <article class="sensor-card red" id="smokeCard"><div class="sensor-icon">≋</div><div><span>Smoke</span><strong id="smoke">--</strong></div><small>Fire-risk indicator</small></article>
+          <article class="sensor-card red" id="flameCard"><div class="sensor-icon">🔥</div><div><span>Flame</span><strong id="flame">--</strong></div><small>Flame sensor</small></article>
+          <article class="sensor-card amber" id="motionCard"><div class="sensor-icon">⌁</div><div><span>PIR Motion</span><strong id="motion">--</strong></div><small>Human movement</small></article>
+          <article class="sensor-card neutral" id="sosCard"><div class="sensor-icon">SOS</div><div><span>Manual SOS</span><strong id="sos">--</strong></div><small>Emergency button</small></article>
+          <article class="sensor-card camera extra-sensor menu-extra menu-hidden" id="cameraCard"><div class="sensor-icon">CAM</div><div><span>Camera Verification</span><strong id="camera">STANDBY</strong></div><small>ESP32-CAM evidence</small></article>
+          <article class="sensor-card blue extra-sensor menu-extra menu-hidden"><div class="sensor-icon">Δ</div><div><span>Risk Trend</span><strong id="trend">STABLE</strong></div><small id="trendNote">Waiting for trend data</small></article>
+          <article class="sensor-card purple extra-sensor menu-extra menu-hidden"><div class="sensor-icon">ML</div><div><span>Edge Decision</span><strong id="edgeDecision">SAFE</strong></div><small>Local fallback inference</small></article>
+        </div>
+
+        <section class="fusion-panel panel menu-panel menu-hidden" data-menu-group="diagnostics">
+          <div class="panel-title"><div><span class="section-kicker">ADVANCED SENSOR FUSION</span><h3>Risk Contributors</h3></div><span class="fusion-total" id="fusionTotal">--</span></div>
+          <div class="fusion-bars" id="fusionBars"></div>
+        </section>
+
+        <section class="alert-panel" id="alertPanel">
+          <div class="alert-symbol">!</div>
+          <div><span class="mini-label">SAFETY STATUS</span><h3 id="alertTitle">WAITING FOR LIVE TELEMETRY</h3><p id="alertText">Connect a GUARDIAN-X device and receive live sensor data to populate this console.</p></div>
+          <div class="alert-action" id="alertAction">MONITORING</div>
+        </section>
+
+        <section class="panel evacuation-panel menu-panel menu-hidden" data-menu-group="evacuation">
+          <div class="panel-title"><div><span class="section-kicker">DYNAMIC EVACUATION</span><h3>Recommended Exit Guidance</h3></div><span class="route-badge" id="routeBadge">ROUTE A</span></div>
+          <div class="route-flow"><div class="route-node"><b>ZONE</b><strong id="routeZone">MONITORED AREA</strong></div><span>→</span><div class="route-node blocked"><b>BLOCKED</b><strong id="blockedExit">NONE</strong></div><span>→</span><div class="route-node safe-route"><b>USE</b><strong id="recommendedRoute">EXIT A</strong></div></div>
+          <p class="route-message" id="routeMessage">Normal monitoring. Follow standard building exits.</p>
+        </section>
+
+        <section class="activity-panel panel menu-panel menu-hidden" data-menu-group="reports">
+          <div class="section-heading compact"><div><span class="section-kicker">EVENT STREAM</span><h3>Recent Activity</h3></div><button class="ghost-btn" onclick="clearActivity()">CLEAR</button></div>
+          <div id="activityList" class="activity-list"><div class="empty-activity">Waiting for sensor activity…</div></div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel menu-panel menu-hidden admin-only" data-menu-group="demo">
+          <div class="panel-title"><div><span class="section-kicker">COMMAND</span><h3>Demo Controls</h3></div></div>
+          <div class="demo-stream-card">
+            <div class="demo-stream-head"><span>CONTINUOUS DEMO STREAM</span><b id="demoStreamBadge">OFF</b></div>
+            <p>Presentation-safe simulator. Every simulated reading is labelled <strong>SIMULATION</strong> so it cannot be confused with physical sensor telemetry.</p>
+            <div class="scenario-grid demo-stream-grid">
+              <button onclick="startDemoStream('safe')">▶ SAFE STREAM</button><button onclick="startDemoStream('rising')">↗ RISING RISK</button>
+              <button class="danger" onclick="startDemoStream('fire')">▶ FIRE DRILL</button><button class="danger" onclick="startDemoStream('panic')">▶ SOS DRILL</button>
+            </div>
+            <button class="demo-stop-btn" onclick="stopDemoStream()">■ STOP SIMULATION</button>
+          </div>
+          <div class="scenario-grid">
+            <button onclick="scenario('safe')">SAFE SNAPSHOT</button><button onclick="scenario('smoke')">SMOKE SNAPSHOT</button>
+            <button class="danger" onclick="scenario('fire')">FIRE SNAPSHOT</button><button class="danger" onclick="scenario('panic')">SOS SNAPSHOT</button>
+            <button onclick="scenario('temperature')">HIGH TEMP</button><button onclick="scenario('flame')">FLAME</button>
+          </div>
+          <p class="helper">Use continuous simulation for demos. Use snapshots to test a single risk state. Physical hardware telemetry automatically remains identified as DEVICE/GATEWAY data.</p>
+        </section>
+
+        <section class="panel deployment-panel menu-panel menu-hidden admin-only" data-menu-group="deployment">
+          <div class="panel-title"><div><span class="section-kicker">DEPLOYMENT ENGINE</span><h3>Building Setup</h3></div><span class="route-badge">CONFIG</span></div>
+          <div class="deploy-form">
+            <input id="buildingName" type="text" placeholder="Site name, e.g. Central Hospital">
+            <select id="buildingType" aria-label="Facility type"><option value="other">Other facility</option><option value="school">School</option><option value="office">Office</option><option value="hospital">Hospital</option><option value="coaching">Coaching institute</option><option value="commercial">Commercial building</option><option value="home">Personal home</option></select>
+            <button onclick="createBuilding()">CREATE BUILDING</button>
+          </div>
+          <div class="deploy-existing"><select id="buildingSelect"><option value="">Select existing building</option></select><button class="ghost-btn" onclick="loadBuildingList()">REFRESH</button></div>
+          <label class="upload-box" for="mapFile"><span>＋</span><b>Upload Floor Plan</b><small>PDF / PNG / JPG / WEBP · max 25 MB</small></label>
+          <input id="mapFile" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" hidden onchange="uploadBuildingMap()">
+          <div class="analysis-controls"><select id="analysisMode"><option value="smart">SMART ANALYZE · LOCAL + GEMINI</option><option value="local">LOCAL ONLY · NO AI</option></select><button onclick="analyzeBuilding()">ANALYZE MAP</button></div>
+          <div class="deploy-actions"><button onclick="loadBuildingConfig()">VIEW CONFIG</button><button onclick="openMapEditor()">OPEN MAP EDITOR</button><button onclick="getNodeRecommendations()">SURVEY RECOMMENDATIONS</button></div>
+          <div class="deploy-actions"><button class="ghost-btn" onclick="verifyDeploymentRoutes()">MARK ROUTES VERIFIED</button><button class="ghost-btn" onclick="loadDeploymentReadiness()">DEPLOYMENT READINESS</button></div>
+          <div id="nodeRecommendationPanel" class="config-preview hidden">No node recommendation loaded.</div>
+          <div id="deploymentReadinessPanel" class="config-preview hidden">No readiness check loaded.</div>
+          <div id="deploymentStatus" class="deploy-status">Create a building, upload its floor plan, then analyze and review the generated configuration.</div>
+          <section class="commissioning-card">
+            <div class="voice-pack-head"><div><span class="section-kicker">SITE COMMISSIONING</span><h3>Field Verification</h3><p>Record the physical checks only after a responsible installer/safety person completes them on site.</p></div><span id="commissioningBadge" class="config-badge">NOT VERIFIED</span></div>
+            <div class="commissioning-grid">
+              <label><input id="commDetector" type="checkbox"> Approved detector/interface verified</label>
+              <label><input id="commPower" type="checkbox"> Protected power + backup verified</label>
+              <label><input id="commOffline" type="checkbox"> Internet-off emergency path tested</label>
+              <label><input id="commAudio" type="checkbox"> Audio/voice coverage tested</label>
+              <label><input id="commGsm" type="checkbox"> GSM/SMS escalation tested</label>
+              <label><input id="commNodes" type="checkbox"> Node heartbeat/coverage tested</label>
+            </div>
+            <div class="commissioning-actions"><input id="commApprovedBy" class="settings-input" placeholder="Responsible person / installer name"><button class="primary-settings-btn" onclick="saveCommissioning()">SAVE COMMISSIONING</button><button class="secondary-settings-btn" onclick="runCommissioningChecklist()">CHECK STATUS</button></div>
+            <div id="commissioningStatus" class="settings-message">No site commissioning record saved.</div>
+          </section>
+          <section class="voice-pack-card">
+            <div class="voice-pack-head"><div><span class="section-kicker">VOICE EVACUATION</span><h3>Map-Specific Voice Pack</h3><p>Generate DRAFT emergency announcements from reviewed exit/stair labels. Preview and approve each route/script before SD-card deployment.</p></div><span id="voicePackBadge" class="config-badge">NOT GENERATED</span></div>
+            <div class="voice-options">
+              <label class="voice-option"><input id="voiceMale" type="checkbox" checked><span><b>MALE</b><small>Firm · authoritative</small></span></label>
+              <label class="voice-option"><input id="voiceFemale" type="checkbox" checked><span><b>FEMALE</b><small>Firm · authoritative</small></span></label>
+              <select id="voiceLanguage" class="settings-select"><option value="en">ENGLISH · EMERGENCY PA</option><option value="hi">HINDI · EMERGENCY PA</option></select>
+              <select id="voiceTtsModel" class="settings-select"><option value="offline-windows-sapi">LOCAL Windows SAPI · no Gemini API cost (installed voices only)</option><option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS · faster/lower cost</option><option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS · higher fidelity</option></select>
+            </div>
+            <div class="voice-pack-actions"><button class="secondary-settings-btn" onclick="previewVoicePackScripts()">PREVIEW ANNOUNCEMENTS</button><button class="primary-settings-btn" onclick="generateVoicePack()">GENERATE VOICE PACK</button><button id="voiceDownload" class="secondary-settings-btn hidden" type="button" onclick="downloadVoicePack()">DOWNLOAD ZIP</button></div>
+            <pre id="voiceScriptPreview" class="config-preview hidden" style="max-height:260px;overflow:auto;white-space:pre-wrap"></pre><div id="voicePackStatus" class="voice-pack-status">Analyze and review the map first. Preview scripts first; voice pack stays DRAFT until routes/exits and spoken language are verified.</div>
+          </section>
+          <div id="mapEditor" class="map-editor hidden">
+            <div class="map-toolbar"><div><b>MAP DEPLOYMENT EDITOR</b><small>Drag nodes · review detected rooms/exits · save layout</small></div><div class="map-tools"><select id="editorPage" class="settings-select" onchange="changeEditorPage()"><option value="1">FLOOR 1</option></select><button onclick="addDeploymentNode()">＋ NODE</button><button onclick="saveMapLayout()">SAVE LAYOUT</button><button class="ghost-btn" onclick="autoPlaceNodes()">MARK SURVEY POINTS</button></div></div>
+            <div id="mapStage" class="map-stage"><img id="mapPreview" alt="Floor plan preview"><div id="mapOverlay"></div><div id="mapEmpty" class="map-empty">Analyze a floor plan to load the map.</div></div>
+            <div class="editor-footer"><span id="editorSelection">No node selected</span><span id="editorSaveState">UNSAVED</span></div>
+          </div>
+          <pre id="buildingConfigPreview" class="config-preview">No building selected.</pre>
+        </section>
+
+        <section class="panel menu-panel menu-hidden" data-menu-group="diagnostics">
+          <div class="panel-title"><div><span class="section-kicker">NETWORK</span><h3>Monitoring Nodes</h3></div><span class="health-dot" id="healthDot"></span></div>
+          <div id="nodeList" class="node-list"><div class="empty-activity">No live nodes received yet.</div></div>
+          <div class="node-foot"><b id="nodeCount">0</b> reported nodes · Add another ESP32 with a unique <code>device_id</code> for room-level monitoring.</div>
+        </section>
+
+        <section class="panel menu-panel menu-hidden" data-menu-group="diagnostics">
+          <div class="panel-title"><div><span class="section-kicker">SENSOR HEALTH</span><h3>Self Check</h3></div><b id="healthPercent" class="health-percent">--</b></div>
+          <div id="sensorHealthList" class="health-list"></div>
+        </section>
+
+        <section class="panel menu-panel menu-hidden" data-menu-group="diagnostics">
+          <div class="panel-title"><div><span class="section-kicker">CONNECTIVITY</span><h3>System Health</h3></div></div>
+          <div class="health-row"><span>Backend</span><b id="backend">CONNECTING...</b></div>
+          <div class="health-row"><span>Sensor stream</span><b id="streamStatus">WAITING</b></div>
+          <div class="health-row"><span>Data source</span><b id="dataSource">NONE</b></div>
+          <div class="health-row"><span>Telemetry age</span><b id="telemetryAge">--</b></div>
+          <div class="health-row"><span>Gateway heartbeat</span><b id="gatewayStatus">WAITING</b></div>
+          <div class="health-row"><span>Last event</span><b id="eventLog">--</b></div>
+          <div class="health-row"><span>Recommended action</span><b id="actionLog">--</b></div>
+          <button class="diagnostic-btn" onclick="runSystemDiagnostics()">RUN SYSTEM DIAGNOSTICS</button>
+          <div id="diagnosticSummary" class="diagnostic-summary">Authentication: local admin-provisioned accounts · waiting for diagnostics.</div>
+        </section>
+
+        <section class="panel menu-panel menu-hidden" data-menu-group="evacuation">
+          <div class="panel-title"><div><span class="section-kicker">ESCALATION</span><h3>Emergency Workflow</h3></div></div>
+          <div class="escalation"><div class="esc active"><b>01</b><span>SITE LEAD</span></div><div class="esc"><b>02</b><span>SECURITY</span></div><div class="esc"><b>03</b><span>SITE ADMIN</span></div></div>
+          <button class="escalate-btn" onclick="escalateNext()">ESCALATE EMERGENCY</button>
+          <p class="helper" id="escalationText">Level 1 ready. Configure real contacts/call/SMS provider before production use.</p>
+        </section>
+
+        <section class="panel menu-panel menu-hidden gx-gsm-panel" data-menu-group="gsm">
+          <div class="panel-title"><div><span class="section-kicker">OFFLINE EMERGENCY FALLBACK</span><h3>SIM800L · GSM Call & SMS</h3></div><span class="config-badge" id="gsmLiveBadge">NOT CONNECTED</span></div>
+          <p class="helper">SIM800L connects to the physical ESP32 gateway—not to this browser. Only a real gateway status report can show the SIM/network state. A dial or SMS acceptance does not prove recipient delivery.</p>
+          <div class="gx-gsm-status-grid">
+            <div><small>SIM</small><strong id="gsmSim">NOT VERIFIED</strong></div>
+            <div><small>2G NETWORK</small><strong id="gsmNetwork">NOT VERIFIED</strong></div>
+            <div><small>SIGNAL (AT+CSQ)</small><strong id="gsmSignal">--</strong></div>
+            <div><small>LAST ACTION</small><strong id="gsmAction">NONE</strong></div>
+          </div>
+          <div id="gsmStatusDetail" class="diagnostic-summary" role="status">Waiting for an authenticated ESP32 gateway report.</div>
+          <button type="button" class="diagnostic-btn" onclick="refreshGsmStatus()">REFRESH GSM STATUS</button>
+          <p class="helper">Call/SMS destination and modem UART are configured in gateway firmware. No public dashboard button can trigger a real emergency call.</p>
+        </section>
+        <section class="panel notification-panel menu-panel menu-hidden" data-menu-group="reports">
+          <div class="panel-title"><div><span class="section-kicker">NOTIFICATIONS</span><h3>Alert Status</h3></div></div>
+          <div class="notification-row"><div class="notify-icon">GSM</div><div><b>GSM / SMS</b><span id="smsMessage">Waiting for an emergency event.</span></div><strong id="sms" class="notify-status">STANDBY</strong></div>
+          <div class="notification-row"><div class="notify-icon">APP</div><div><b>Guardian X Android App</b><span id="appAlertMessage">Incidents and photo evidence are available in the app; enable its background monitor for alerts.</span></div><strong id="appAlert" class="notify-status">READY</strong></div>
+        </section>
+
+        <section class="panel incident-evidence-panel menu-panel menu-hidden" data-menu-group="reports">
+          <div class="panel-title"><div><span class="section-kicker">ESP32-CAM EVIDENCE</span><h3>Latest Incident Photo</h3></div><span id="incidentPhotoBadge" class="config-badge">NO CAMERA ACCESS</span></div>
+          <div class="incident-photo-frame"><img id="incidentPhoto" alt="Latest incident camera evidence" hidden><div id="incidentPhotoPlaceholder">No incident camera evidence received yet.</div></div>
+          <div id="incidentPhotoMeta" class="incident-photo-meta">Waiting for ESP32-CAM / demo evidence.</div>
+          <div class="report-actions"><button onclick="refreshLatestIncidentEvidence()">REFRESH PHOTO</button><button onclick="downloadSelectedIncidentPDF()">PDF WITH PHOTO</button></div>
+        </section>
+
+        <section class="panel report-panel menu-panel menu-hidden" data-menu-group="reports">
+          <div class="panel-title"><div><span class="section-kicker">PREMIUM INCIDENT REPORT</span><h3>Incident Documentation</h3></div></div>
+          <p id="reportPreview">No active incident report.</p>
+          <div class="report-actions"><button onclick="generateReport()">PREPARE REPORT</button><button onclick="downloadReportPDF()">PREMIUM PDF</button></div><button class="report-history-btn" onclick="loadHistory()">EVENT HISTORY</button>
+        </section>
+
+        <div class="brand-note menu-panel menu-hidden" data-menu-group="reports"><div class="tiny-shield">🔥<b>X</b></div><div><strong>GUARDIAN-X</strong><span>DETECT · VERIFY · GUIDE · CONNECT</span></div></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer><span>GUARDIAN-X</span><span>AI-ASSISTED · LOCAL-FIRST · MULTI-SENSOR</span><span id="footerTime">--</span></footer>
+</div>
+<div id="recoveryDialog" class="modal-backdrop hidden" aria-hidden="true">
+  <div class="recovery-card">
+    <div class="settings-card-title"><div><span class="section-kicker">ACCOUNT RECOVERY</span><h3>Recover GUARDIAN-X Access</h3></div><button class="settings-close" type="button" onclick="closeRecoveryDialog()">×</button></div>
+    <p class="settings-help">Use the Customer Login ID if you remember it. If you forgot it too, provide your name and site so the administrator can verify the account.</p>
+    <input id="recoveryCustomerId" class="settings-input" type="text" placeholder="Customer Login ID (optional)">
+    <input id="recoveryName" class="settings-input" type="text" placeholder="Customer name">
+    <input id="recoverySite" class="settings-input" type="text" placeholder="Site / building name">
+    <button class="primary-settings-btn" type="button" onclick="submitRecoveryRequest()">SUBMIT RECOVERY REQUEST</button>
+    <div id="recoveryMessage" class="settings-message">An administrator can verify the account and reset the password from the Admin Control Center.</div>
+  </div>
+</div>
+<script src="assets/labels-hi-v43.js?v=43.0"></script>
+<script src="assets/language-v43.js?v=43.0"></script>
+<script src="script.js?v=43.0"></script>
+<script src="assets/command-ui.js?v=43.0"></script>
+<script src="assets/response-center.js?v=43.0"></script>
+<script src="assets/fleet-center.js?v=43.0"></script>
+<script src="assets/premium-ui.js?v=43.0"></script>
+<script src="assets/overview-v36.js?v=43.0"></script>
+<script src="assets/operations-ui.js?v=43.0"></script>
+<script src="assets/motion-ui.js?v=43.0"></script>
+<script src="assets/spatial-v37.js?v=43.0"></script>
+<script src="assets/billing-v38.js?v=43.0"></script>
+<script src="assets/customer-home-v39.js?v=43.0"></script>
+<script src="assets/customer-admin-v39.js?v=43.0"></script>
+<script src="assets/safety-v41.js?v=43.0"></script>
+<script src="assets/experience-v42.js?v=43.0"></script>
+<script src="assets/customer-ux-v43.js?v=43.0"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/guardian_launcher_background" />
+    <foreground><inset android:inset="20%"><bitmap android:src="@drawable/guardian_x_brand_v31" android:gravity="fill" /></inset></foreground>
+</adaptive-icon>

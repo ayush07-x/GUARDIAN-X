@@ -1,0 +1,36 @@
+// Run with jsdom available: node tests/check_response_ui.cjs
+const {JSDOM}=require('jsdom'),fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict');
+const base=path.resolve(__dirname,'..');const dom=new JSDOM(fs.readFileSync(path.join(base,'index.html'),'utf8'),{url:'http://localhost:8000',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;
+w.Headers=Headers;w.Response=Response;w.Request=Request;w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.alert=()=>{};w.matchMedia=()=>({matches:false,addEventListener(){}});w.setInterval=()=>0;w.setTimeout=()=>0;
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+let offline=false,conflict=false,changes=[];
+let incident={incident_id:'QA-1',device_id:'NODE-A',event:'<img src=x onerror=alert(1)>',timestamp:1000,data_source:'DEMO',response_state:'OPEN',response_version:0,timeline:[]};
+const overview=()=>({server_time:1000,items:[{...incident,age_seconds:150,overdue:incident.response_state==='OPEN'}],total:1,counts:{open:incident.response_state==='OPEN'?1:0,acknowledged:incident.response_state==='ACKNOWLEDGED'?1:0,responding:0,overdue:incident.response_state==='OPEN'?1:0},devices:[{device_id:'NODE-B',name:'Offline node',status:'OFFLINE',age_seconds:90,telemetry_live:false,telemetry_age_seconds:90}],device_counts:{OFFLINE:1},permissions:{can_respond:true}});
+w.fetch=async(input,init={})=>{if(offline)throw Error('offline');const url=String(input);let status=200,data={ok:true,items:[]};if(url.includes('/api/response/incidents/')){const body=JSON.parse(init.body);changes.push(body);if(conflict){status=409;data={detail:'Incident changed. Refresh details.'};}else{incident.response_version++;if(body.action==='ACKNOWLEDGE')incident.response_state='ACKNOWLEDGED';incident.timeline.push({action:body.action,actor_name:'QA Admin',note:body.note,created_at:1001,version:incident.response_version});data={ok:true};}}else if(url.includes('/api/response/overview'))data=overview();else if(url.includes('/api/incidents/QA-1'))data=incident;else if(url.endsWith('/health'))data={status:'online'};return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});};
+const context=dom.getInternalVMContext(),run=code=>vm.runInContext(code,context);for(const file of ['script.js','assets/command-ui.js','assets/response-center.js'])run(fs.readFileSync(path.join(base,file),'utf8'));
+const settle=async()=>{for(let i=0;i<6;i++)await new Promise(resolve=>setImmediate(resolve));};let count=0;function check(ok,label){assert(ok,label);console.log('PASS',++count,label);}
+const button=label=>[...w.document.querySelectorAll('#gxResponseDialog button')].find(b=>b.textContent===label);
+(async()=>{await settle();run("currentUser={id:1,role:'admin',display_name:'QA'};authToken='qa-token';applyRoleUI();");await settle();
+check(w.document.getElementById('gxOpenCount').textContent==='1','open incident count from server');
+check(w.document.getElementById('gxOverdueCount').textContent==='1','overdue acknowledgement visible');
+check(w.document.querySelector('.gx-response-banner').classList.contains('needs-response'),'priority banner highlights pending acknowledgement');
+check(!w.document.getElementById('gxResponseList').querySelector('img'),'incident labels escaped');
+check(w.document.getElementById('gxResponseList').textContent.includes('SIMULATION'),'demo records clearly labelled');
+check(w.document.getElementById('gxFleetList').textContent.includes('No fresh readings'),'offline devices cannot look current');
+w.document.getElementById('gxOpenResponse').click();await settle();check(w.document.getElementById('gxResponseCenter').open,'response navigation opens panel');
+w.document.querySelector('.gx-incident-row').click();await settle();check(w.document.getElementById('gxResponseDialog').open,'review opens detail dialog');
+check(button('Acknowledge')&&!button('Record closure'),'OPEN can be acknowledged but not closed directly');
+button('Save note').click();await settle();check(changes.length===0,'empty notes rejected before mutation');
+button('Acknowledge').click();await settle();check(changes[0].expected_version===0&&changes[0].action==='ACKNOWLEDGE','ack sends optimistic version');
+check(button('Mark responding')&&button('Record closure'),'staff response actions after acknowledgement');
+check(w.document.querySelector('.gx-response-timeline').textContent.includes('QA Admin'),'timeline includes responder identity');
+button('Record closure').click();await settle();check(changes.length===1,'closure requires confirmation and note');
+conflict=true;w.document.getElementById('gxResponseNote').value='Reviewed device at the site.';button('Save note').click();await settle();check(w.document.querySelector('.gx-dialog-status').textContent.includes('Incident changed'),'conflict remains visible without false success');
+check(w.document.getElementById('gxResponseNote').value==='Reviewed device at the site.','failed updates preserve draft note');
+w.document.getElementById('gxMotionToggle').click();check(w.document.body.classList.contains('gx-reduce-motion'),'reduced-motion preference toggles');
+check(w.localStorage.getItem('gx_reduce_motion')==='true','motion preference persists');
+run("currentUser={id:2,role:'customer'};authToken='customer-token';applyRoleUI();");await settle();w.gxResponseCenter.openIncident('QA-1');await settle();check(!button('Mark responding')&&!button('Record closure'),'customer cannot see staff closure controls');
+offline=true;await w.gxResponseCenter.refresh(true);check(w.document.getElementById('gxPriorityText').textContent==='Response status unavailable','offline queue never shows verified counts');
+check(w.document.querySelector('.gx-incident-row').disabled,'stale incident rows are not actionable');
+run('webLogout()');await settle();check(!w.document.getElementById('gxResponseDialog').open&&w.document.getElementById('gxResponseList').children.length===0,'logout clears response details');
+console.log('RESPONSE UI CHECKS:',count);dom.window.close();})().catch(error=>{console.error(error);dom.window.close();process.exitCode=1;});

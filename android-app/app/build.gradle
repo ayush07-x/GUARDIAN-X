@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+def guardianUrl = (project.findProperty('GUARDIAN_SERVER_URL') ?: '').toString().trim().replaceAll('/+$', '')
+if (guardianUrl) {
+    def uri = new URI(guardianUrl)
+    if (uri.scheme != 'https' || !uri.host || uri.userInfo || uri.query || uri.fragment || uri.path || uri.port == 0 || uri.port > 65535)
+        throw new GradleException('GUARDIAN_SERVER_URL must be an HTTPS origin without credentials, query or path.')
+}
+android {
+    buildFeatures { buildConfig true }
+    namespace 'com.guardianx.mobile'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.guardianx.mobile'
+        minSdk 26
+        targetSdk 35
+        versionCode 430
+        versionName '43.0'
+        buildConfigField 'String', 'GUARDIAN_SERVER_URL', '"' + guardianUrl + '"'
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+if (file("google-services.json").exists()) { apply plugin: "com.google.gms.google-services" }
+
+dependencies {
+    implementation platform("com.google.firebase:firebase-bom:34.0.0")
+    implementation "com.google.firebase:firebase-messaging"
+}
+
+
+// A customer release must have its real service configured before distribution.
+tasks.configureEach { task ->
+    if (task.name == 'preReleaseBuild') task.doFirst {
+        if (!guardianUrl) throw new GradleException('Set GUARDIAN_SERVER_URL to your deployed HTTPS origin before building the customer release.')
+    }
+}

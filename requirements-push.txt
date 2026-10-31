@@ -1,0 +1,2 @@
+# Optional production Android push transport. Base LAN monitoring does not need this.
+firebase-admin>=6.5,<8

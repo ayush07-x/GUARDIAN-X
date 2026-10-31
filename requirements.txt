@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+PyMuPDF
+Pillow
+opencv-python-headless
+pytesseract
+reportlab
+
+# Optional installed push sender, required only when GUARDIAN_VAPID_* is configured
+pywebpush>=2.0.0
+

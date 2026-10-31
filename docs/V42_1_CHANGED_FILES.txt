@@ -1,0 +1,27 @@
+Guardian X V42.1 source changes against V42 original archive
+
+MODIFIED  README.md
+MODIFIED  RUN_LOCAL_SERVER.bat
+MODIFIED  START_HERE_V42.md
+MODIFIED  START_WEBSITE.bat
+MODIFIED  android-app/BUILD_APK.md
+MODIFIED  android-app/README.md
+MODIFIED  android-app/app/build.gradle
+MODIFIED  android-app/app/src/main/java/com/guardianx/mobile/CustomerHome.java
+MODIFIED  android-app/app/src/main/java/com/guardianx/mobile/DeploymentStudioActivity.java
+ADDED     android-app/app/src/main/java/com/guardianx/mobile/FacilityUi.java
+MODIFIED  android-app/app/src/main/java/com/guardianx/mobile/MainActivity.java
+MODIFIED  android-app/app/src/main/java/com/guardianx/mobile/SafetyActivity.java
+MODIFIED  android-app/app/src/main/java/com/guardianx/mobile/WorkspaceSheet.java
+ADDED     docs/V42_1_BUILD_AND_TEST_RESULTS.md
+ADDED     docs/V42_1_MULTISECTOR_CHANGELOG.md
+MODIFIED  guardian_customer.py
+MODIFIED  guardian_safety.py
+MODIFIED  guardian_safety_routes.py
+MODIFIED  index.html
+MODIFIED  main.py
+MODIFIED  script.js
+ADDED     tests/test_multisector_v42.py
+MODIFIED  tests/test_multisite_v36.py
+MODIFIED  tests/test_spatial_v37.py
+REMOVED   android-app/APK/Guardian-X-V42-debug.apk

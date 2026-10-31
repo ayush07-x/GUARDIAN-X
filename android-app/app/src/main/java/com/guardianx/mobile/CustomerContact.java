@@ -1,0 +1,15 @@
+package com.guardianx.mobile;
+import android.app.*;import android.content.*;import android.net.Uri;import org.json.*;import java.net.*;import java.io.*;
+/** Read the authorised incident owner's current responsible-person contact; dialer only. */
+final class CustomerContact {
+ static void show(Activity a,String incident){String base=GuardianPush.prefs(a).getString(MainActivity.URL_KEY,""),token=GuardianPush.prefs(a).getString(MainActivity.TOKEN_KEY,"");
+  AlertDialog dialog=new AlertDialog.Builder(a).setTitle(GxLanguage.t(a,"Contact Safety Officer")).setMessage(GxLanguage.t(a,"Loading…")).setNegativeButton(GxLanguage.t(a,"Close"),null).setPositiveButton(GxLanguage.t(a,"Open phone dialer"),null).create();dialog.show();dialog.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(android.view.View.GONE);
+  new Thread(()->{try{String url=base+"/api/safety/contact"+(incident==null||incident.isEmpty()?"":"?incident_id="+URLEncoder.encode(incident,"UTF-8"));HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setConnectTimeout(5000);c.setReadTimeout(6000);c.setInstanceFollowRedirects(false);c.setRequestProperty("Authorization","Bearer "+token);JSONObject data;
+   try{if(c.getResponseCode()!=200)throw new IOException();try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){if(out.size()+n>50000)throw new IOException();out.write(b,0,n);}data=new JSONObject(out.toString("UTF-8"));}}finally{c.disconnect();}
+   JSONObject contact=data.optJSONObject("contact");String unavailable=GxLanguage.t(a,"Contact unavailable. Ask your site administrator to add a responsible person and phone number.");String message=contact==null?unavailable:contact.optString("contact_name")+"\n"+contact.optString("contact_phone")+"\n"+contact.optString("backup_contact");String phone=contact==null?"":contact.optString("contact_phone").replaceAll("[ ()-]","");
+   a.runOnUiThread(()->{if(!valid(a,dialog,base,token))return;dialog.setMessage(message.trim().isEmpty()?unavailable:message);if(phone.matches("\\+?[0-9]{7,15}")){dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view->{if(!validAccount(a,base,token))return;try{a.startActivity(new Intent(Intent.ACTION_DIAL,Uri.parse("tel:"+phone)));}catch(ActivityNotFoundException e){android.widget.Toast.makeText(a,phone,1).show();}});dialog.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(android.view.View.VISIBLE);}});
+  }catch(Exception e){a.runOnUiThread(()->{if(valid(a,dialog,base,token))dialog.setMessage(GxLanguage.t(a,"Contact unavailable. Ask your site administrator to add a responsible person and phone number."));});}},"guardian-contact").start();
+ }
+ private static boolean validAccount(Activity a,String b,String t){return !a.isFinishing()&&!a.isDestroyed()&&b.equals(GuardianPush.prefs(a).getString(MainActivity.URL_KEY,""))&&t.equals(GuardianPush.prefs(a).getString(MainActivity.TOKEN_KEY,""));}
+ private static boolean valid(Activity a,AlertDialog d,String b,String t){return d.isShowing()&&validAccount(a,b,t);}
+}

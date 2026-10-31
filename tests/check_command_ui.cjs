@@ -1,0 +1,30 @@
+const {JSDOM}=require('jsdom');const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const base=require('path').resolve(__dirname,'..')+'/';
+const dom=new JSDOM(fs.readFileSync(base+'index.html','utf8'),{url:'http://localhost:8000/',runScripts:'outside-only',pretendToBeVisual:true});
+const w=dom.window;w.Headers=Headers;w.Response=Response;w.Request=Request;w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.alert=()=>{};w.matchMedia=()=>({matches:false,addEventListener(){}});w.setInterval=()=>0;w.setTimeout=()=>0;
+let offline=false;let telemetry={telemetry_live:false,status:'WAITING_FOR_TELEMETRY',data_source:'NONE'};let fetches=[];
+w.fetch=async(input)=>{const u=String(input);fetches.push(u);if(offline)throw new Error('offline');let data={ok:true,items:[]};if(u.endsWith('/sensor'))data=telemetry;else if(u.endsWith('/health'))data={status:'online',build:'V29'};else if(u.includes('diagnostics'))data={build:'V29',database:'OK',auth_mode:'LOCAL',data_source:'NONE',telemetry_live:false,gemini:{configured:false}};else if(u.includes('sensor-health'))data={};else if(u.includes('system/contract'))data={build:'V29',frontend_contract:26};return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json'}});};
+const ctx=dom.getInternalVMContext();vm.runInContext(fs.readFileSync(base+'script.js','utf8'),ctx);vm.runInContext(fs.readFileSync(base+'assets/command-ui.js','utf8'),ctx);
+const evaluate=code=>vm.runInContext(code,ctx);let n=0;function check(condition,msg){assert(condition,msg);console.log('PASS',++n,msg);}
+(async()=>{
+check(w.document.querySelectorAll('.gx-summary-card').length===7,'7 working status cards plus existing safety card');
+check(w.document.querySelectorAll('#event').length===1,'existing telemetry IDs preserved once');
+check([...w.document.querySelectorAll('[id]')].map(x=>x.id).length===new Set([...w.document.querySelectorAll('[id]')].map(x=>x.id)).size,'no duplicate element IDs');
+evaluate("currentUser={id:1,role:'admin',display_name:'QA'};authToken='TEST';applyRoleUI()");
+check([...w.document.querySelectorAll('.gx-nav .admin-only')].every(e=>!e.classList.contains('hidden')),'admin sees admin workspaces');
+await evaluate('fetchHealth()');await evaluate('fetchSensor()');await evaluate('runSystemDiagnostics()');
+check(w.document.getElementById('gxServerTitle').textContent==='SERVER ONLINE','verified server online');
+check(w.document.getElementById('gxTelemetry').textContent==='WAITING','no live telemetry stays WAITING');
+check(w.document.getElementById('gxRisk').textContent==='--','missing readings never show fake risk');
+telemetry={telemetry_live:true,status:'SAFE',data_source:'DEMO',risk_score:24,temperature:26,humidity:55,smoke:12,flame:false,timestamp:100,event:'NORMAL'};
+await evaluate('fetchSensor()');check(w.document.getElementById('gxTelemetry').textContent==='SIMULATION','simulation remains visibly labelled');check(w.document.getElementById('gxRisk').textContent==='24%','risk card receives actual score');check(w.document.getElementById('gxTrendLine').getAttribute('points')!=='','chart receives actual readings');
+telemetry={...telemetry,data_source:'DEVICE',risk_score:85,flame:true,timestamp:101};await evaluate('fetchSensor()');check(w.document.body.classList.contains('alert-mode'),'live danger retains existing emergency UI');
+offline=true;await evaluate('fetchHealth()');await evaluate('fetchSensor()');check(w.document.getElementById('gxRisk').textContent==='--','disconnect clears stale risk');check(w.document.getElementById('gxTrendLine').getAttribute('points')==='','disconnect clears stale graph');check(w.document.getElementById('gxHealthServer').textContent==='Offline','health shows offline');
+offline=false;evaluate("currentUser={id:2,role:'customer',display_name:'Customer'};applyRoleUI()");check([...w.document.querySelectorAll('.gx-nav .admin-only')].every(e=>e.classList.contains('hidden')),'customer cannot see admin navigation');
+const input=w.document.getElementById('gxSearch');input.value='Map Studio';input.dispatchEvent(new w.Event('input'));check(!w.document.getElementById('gxSearchResults').textContent.includes('Map Studio'),'search respects role visibility');
+input.value='Reports';input.dispatchEvent(new w.Event('input'));check(w.document.getElementById('gxSearchResults').querySelector('button'),'workspace search returns allowed route');
+evaluate('addActivity("<img src=x onerror=alert(1)>")');check(!w.document.getElementById('gxRecentEvents').querySelector('img'),'event labels remain text, no HTML injection');
+const pass=w.document.getElementById('webLoginPassword');w.document.querySelector('.gx-password-toggle').click();check(pass.type==='text','password visibility toggle');
+evaluate('webLogout()');check(w.document.body.classList.contains('auth-locked'),'logout returns to locked login');
+console.log('UI CHECKS:',n);dom.window.close();
+})().catch(e=>{console.error(e);process.exitCode=1;dom.window.close();});

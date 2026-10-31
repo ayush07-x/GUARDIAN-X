@@ -1,0 +1,14 @@
+Guardian X V42 verification, 29 October 2026
+Build ID: GUARDIAN-X V42 RED BLUE EXPERIENCE
+Web DOM: 299 passed across 10 suites (26 new V42 experience checks)
+Python: 26 passed, tests/test_customer_home_v39.py and tests/test_safety_v41.py
+Python warnings: 157 existing FastAPI lifecycle deprecation warnings
+Chromium mocked-API browser QA: 24 assertions passed; zero page errors
+Viewport widths, customer and admin: 320, 390, 768, 1024, 1440; no page overflow
+Android assembleDebug: BUILD SUCCESSFUL; 35 tasks; version 42.0 / code 420
+Packaged APK: android-app/APK/Guardian-X-V42-debug.apk
+APK SHA256: 94ca30e8c41ca5801b152e17b0d8686a58185414a2d3878a740c2669133e0655
+No physical-phone/emulator visual test, frame-rate measurement, production deployment,
+real sensor/FCM/SMS end-to-end test, firmware recompile or hardware flashing performed.
+Included APK is unconfigured debug/pilot; customer release needs the real HTTPS origin,
+customer signing key and any required transport configuration.

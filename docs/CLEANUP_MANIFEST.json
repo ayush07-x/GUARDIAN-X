@@ -1,0 +1,62 @@
+{
+  "removed_from_source": [
+    "ANDROID_V28_1_BUILD_FIX.md",
+    "START_HERE_V29.md",
+    "START_HERE_V30.md",
+    "START_HERE_V31.md",
+    "START_HERE_V32.md",
+    "START_HERE_V33.md",
+    "START_HERE_V34.md",
+    "START_HERE_V35.md",
+    "START_HERE_V36.md",
+    "START_HERE_V37.md",
+    "START_HERE_V38.md",
+    "START_HERE_V39.md",
+    "START_HERE_V40.md",
+    "V28_QA_RESULTS.md",
+    "V29_QA_RESULTS.md",
+    "V30_QA_RESULTS.md",
+    "V31_QA_RESULTS.md",
+    "V32_QA_RESULTS.md",
+    "V33_REVIEW_AND_QA.md",
+    "V34_RESEARCH_AND_CAMERA_DECISION.md",
+    "V34_REVIEW_AND_QA.md",
+    "V35_QA_RESULTS.md",
+    "V36_QA_RESULTS.md",
+    "V37_QA_RESULTS.md",
+    "V38_QA_RESULTS.md",
+    "V39_QA_RESULTS.md",
+    "WORKFLOW_V35_HI.md",
+    "android-app/APK/Guardian-X-V40-debug.apk",
+    "assets/guardian-x-icon-192.png",
+    "assets/guardian-x-icon-512.png",
+    "docs/ANDROID_V28_SETUP_HI.md",
+    "docs/RELEASE_NOTES_V40.md",
+    "examples/Guardian-X_V31_SAMPLE_Report.pdf",
+    "START_HERE_V41.md",
+    "android-app/APK/Guardian-X-V41-debug.apk",
+    "docs/BUILD_VERIFICATION_V41.txt"
+  ],
+  "moved": {
+    "WORKFLOW_V35_HI.md": "docs/INCIDENT_WORKFLOW_HI.md"
+  },
+  "retained": "Active JS/CSS dependencies, tests, firmware variants, incident evidence and migration paths",
+  "v41_retired_behaviors": [
+    "Blocking renewal popup",
+    "Automatic named exit/stair/all-clear voice templates",
+    "Automatic first-exit recommendation",
+    "Delivery claims based only on provider submission",
+    "Decorative motion during emergency states"
+  ],
+  "v42_retired_behaviors": [
+    "Duplicate flat workspace launcher presentation",
+    "Redundant customer guide block above readings",
+    "Perpetual travelling header border and ambient animation loops"
+  ],
+  "v42_retained": [
+    "Active version-suffixed JS/CSS and tests",
+    "Supported firmware variants and safety migration logic",
+    "V41 release notes as historical safety architecture reference",
+    "Original Guardian X shield app icon"
+  ]
+}

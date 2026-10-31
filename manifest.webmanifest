@@ -1,0 +1,19 @@
+{
+  "name": "GUARDIAN-X Safety Console",
+  "short_name": "GUARDIAN-X",
+  "description": "Local-first intelligent safety monitoring and deployment console.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#02060d",
+  "theme_color": "#02060d",
+  "icons": [
+    {
+      "src": "assets/guardian-x-brand-v31.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

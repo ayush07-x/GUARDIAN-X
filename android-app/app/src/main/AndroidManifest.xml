@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <application android:theme="@style/GuardianXTheme" android:label="GUARDIAN-X" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:usesCleartextTraffic="false" android:allowBackup="false" android:supportsRtl="true">
+        <activity android:name=".MainActivity" android:screenOrientation="portrait" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <activity android:name=".IncidentActivity" android:exported="false" />
+        <service android:name=".GuardianMessagingService" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter></service>
+        <activity android:name=".OperationsActivity" android:exported="false" />
+        <activity android:name=".FleetActivity" android:exported="false" />
+        <activity android:name=".ResponseCenterActivity" android:exported="false" />
+        <activity android:name=".DeploymentStudioActivity" android:exported="false" android:screenOrientation="portrait" />
+        <service android:name=".AlertService" android:exported="false" android:foregroundServiceType="dataSync" />
+    <activity android:name=".SafetyActivity" android:exported="false" />
+    </application>
+</manifest>
