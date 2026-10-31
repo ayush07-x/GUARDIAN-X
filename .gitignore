@@ -1,0 +1,55 @@
+# Guardian X — source control safety
+# Environment secrets (keep the template only)
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+*private-key*
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.mobileprovision
+
+# Local data and incident evidence
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.log
+logs/
+data/
+backups/
+media/
+incident_evidence/
+customer_uploads/
+
+# Android build and local config
+android-app/.gradle/
+android-app/local.properties
+**/build/
+**/.cxx/
+*.apk
+*.aab
+
+# Python and JavaScript
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.pytest_cache/
+.coverage
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Demonstration/test artifacts
+*.tmp
+*.bak
