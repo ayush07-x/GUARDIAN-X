@@ -14,7 +14,3 @@
 ## Safety limitation
 
 Software alerts, sensor values and rule-based risk indicators are not a substitute for approved local alarms or professionally commissioned fire-safety systems. Hardware commissioning, calibration, access control and alert-delivery behavior must be verified before any deployment.
-
-## YIIC Week 1
-
-The assignment requests the GitHub and Replit *usernames*. It does not require the full project source to be public or submitted in a repository.
