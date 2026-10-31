@@ -1,35 +1,40 @@
-<div align="center">
+# Guardian X
 
-# GUARDIAN X
-### Smart Safety Monitoring · Clearer Emergency Coordination
+**IoT safety monitoring and incident management**
 
-**IoT • Embedded Systems • Android • Web • Python**
+Guardian X is a personal project I am building to make sensor monitoring and incident information easier to use. It combines ESP32-based devices with an Android app and web dashboard.
 
-*An early-stage prototype for schools, hospitals, offices, commercial facilities and homes.*
+The project is designed for different types of facilities, including schools, offices, hospitals and homes.
 
-</div>
+## What it does
 
----
+- Reads temperature, smoke and flame sensor data from connected devices.
+- Shows device status, recent readings and reported incidents.
+- Gives incidents a location, timeline and response status.
+- Supports separate access for customers, team members and administrators.
+- Provides a web dashboard and an Android app.
 
-## Overview
-Guardian X explores how connected sensors and accessible software can help authorized people understand potential hazards, locate reported incidents and coordinate a response. The project combines ESP32-based devices, a Python backend, an Android app and a web dashboard.
+## Stack
 
-## Project highlights
-- Sensor monitoring and device health visibility
-- Incident reporting with location context and event timelines
-- Role-based views for administrators, teams and customers
-- Multi-facility and multi-sector workflows
-- Prototype reporting and supporting evidence with access controls
+ESP32 · Python / FastAPI · Android (Java) · HTML · CSS · JavaScript
 
-## Technology
-`ESP32` · `Python` · `FastAPI` · `Android / Java` · `HTML` · `CSS` · `JavaScript`
+## Project structure
 
-## Development status
-**Private prototype repository.** The V43 source import is **in progress**, not complete. See [upload status](docs/V43_SOURCE_UPLOAD_STATUS.md), [security guidance](SECURITY.md) and [YIIC Week 1 notes](YIIC_WEEK1_SETUP.md).
+- `android-app/` — Android application
+- `firmware/` — ESP32 source
+- `assets/`, `index.html` — web interface
+- `main.py` and `guardian_*.py` — backend
+- `tests/` — automated tests
+- `docs/` — technical notes
 
-## Safety and privacy
-This is **not a certified fire-alarm system** and should not replace approved alarms, emergency procedures or professionally commissioned safety infrastructure. Do not upload credentials, production data or personal incident evidence. The repository remains private.
+## Running the project
 
----
+Start with `START_HERE_V43.md` and the setup notes in the relevant folders. Configuration and hardware dependencies vary by deployment, so the complete system cannot be run by opening the app alone.
 
-<div align="center"><sub>Guardian X · Making important safety information easier to understand.</sub></div>
+## Status
+
+**V43 — development prototype.** This repository contains a sanitized source snapshot, not a certified safety product. The software, sensor calibration and alert delivery still need real-world validation.
+
+The repository is private. Credentials, personal data, incident evidence and production configuration should not be committed.
+
+© 2026 Ayush Kumar. All rights reserved.
