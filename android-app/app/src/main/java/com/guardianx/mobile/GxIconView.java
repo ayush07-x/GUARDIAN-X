@@ -92,7 +92,7 @@ public class GxIconView extends View {
     private void fillRect(Canvas c,float l,float t,float r,float b,float rad){c.drawRoundRect(l,t,r,b,rad,rad,fill);}
     private void path(Canvas c,float... xy){Path path=new Path();path.moveTo(xy[0],xy[1]);for(int i=2;i+1<xy.length;i+=2)path.lineTo(xy[i],xy[i+1]);c.drawPath(path,p);}
     private void fillPath(Canvas c,float... xy){Path path=new Path();path.moveTo(xy[0],xy[1]);for(int i=2;i+1<xy.length;i+=2)path.lineTo(xy[i],xy[i+1]);c.drawPath(path,fill);}
-    private int accent(){return type.equals("incidents") || type.equals("notifications") ? Color.rgb(255,46,97) : Color.rgb(25,202,255);}
+    private int accent(){return type.equals("incidents") || type.equals("notifications") ? Color.rgb(255,54,90) : Color.rgb(40,124,255);}
     @Override protected void onDraw(Canvas real){
         super.onDraw(real);
         if(polished!=null){float scale=Math.min(getWidth()/(float)polished.getWidth(),getHeight()/(float)polished.getHeight()),w=polished.getWidth()*scale,h=polished.getHeight()*scale;destinationRect.set((getWidth()-w)/2,(getHeight()-h)/2,(getWidth()+w)/2,(getHeight()+h)/2);real.drawBitmap(polished,null,destinationRect,bitmapPaint);return;}
@@ -139,28 +139,28 @@ public class GxIconView extends View {
         fill.setShader(null);
         fill.setStyle(Paint.Style.FILL);
         fill.setColor(ac);
-        fill.setShadowLayer(7f,0f,1.5f,Color.argb(150,ac==Color.rgb(255,46,97)?160:66,18,30));
+        fill.setShadowLayer(7f,0f,1.5f,Color.argb(150,ac==Color.rgb(255,54,90)?160:66,18,30));
         p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2.1f);p.setStrokeCap(Paint.Cap.ROUND);p.setStrokeJoin(Paint.Join.ROUND);p.setColor(Color.WHITE);p.setShadowLayer(4f,0f,0f,ac);
         switch(type){
             case "voice": path(real,9,17,15,17,23,10,23,32,15,25,9,25,9,17);real.drawArc(19,11,33,31,-65,130,false,p);real.drawArc(20,6,40,36,-65,130,false,p);break;
-            case "risk": fill.setColor(Color.rgb(255,46,97));fillPath(real,21,8,32,13,30,27,21,35,12,27,10,13,21,8);path(real,21,8,32,13,30,27,21,35,12,27,10,13,21,8);line(real,21,16,21,24);real.drawCircle(21,28,1,p);break;
+            case "risk": fill.setColor(Color.rgb(255,54,90));fillPath(real,21,8,32,13,30,27,21,35,12,27,10,13,21,8);path(real,21,8,32,13,30,27,21,35,12,27,10,13,21,8);line(real,21,16,21,24);real.drawCircle(21,28,1,p);break;
             case "event": rect(real,9,12,33,33,3);line(real,9,18,33,18);line(real,15,8,15,15);line(real,27,8,27,15);line(real,15,24,18,24);line(real,24,24,27,24);line(real,15,29,18,29);break;
             case "server": p.setColor(Color.rgb(0,238,191));real.drawOval(10,8,32,17,p);real.drawArc(10,15,32,24,0,180,false,p);real.drawArc(10,23,32,32,0,180,false,p);line(real,10,12,10,28);line(real,32,12,32,28);break;
             case "source": line(real,21,18,21,33);line(real,16,33,26,33);real.drawCircle(21,14,2,p);real.drawArc(13,6,29,22,-65,130,false,p);real.drawArc(13,6,29,22,115,130,false,p);real.drawArc(7,0,35,28,-65,130,false,p);real.drawArc(7,0,35,28,115,130,false,p);break;
 
             case "live": fillPath(real,10,20,21,10,32,20); fillRect(real,12,19,30,32,2); p.setColor(Color.rgb(234,243,255)); path(real,10,20,21,10,32,20); rect(real,12,19,30,32,2); line(real,19,32,19,24); break;
             case "health": fill.setColor(Color.rgb(85,210,255)); real.drawCircle(21,21,11.5f,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,12,p); path(real,11,22,17,22,20,15,23,28,27,20,32,20); break;
-            case "incidents": fill.setColor(Color.rgb(255,46,97)); fillRect(real,13,10,29,32,2); p.setColor(Color.WHITE); rect(real,13,10,29,32,2); path(real,24,10,24,15,29,15); line(real,17,20,25,20); line(real,17,25,25,25); break;
-            case "gsm": fill.setColor(Color.rgb(25,202,255)); fillRect(real,14,8,28,34,3); p.setColor(Color.WHITE); rect(real,14,8,28,34,3); line(real,17,14,25,14); line(real,17,19,25,19); real.drawCircle(21,28,1.7f,p); break;
-            case "evacuation": fill.setColor(Color.rgb(25,202,255)); fillPath(real,10,32,21,10,32,32); p.setColor(Color.WHITE); path(real,10,32,21,10,32,32); line(real,21,10,21,32); line(real,13,32,29,32); break;
-            case "notifications": fill.setColor(Color.rgb(255,46,97)); fillPath(real,13,27,29,27,26,23,26,18); fillPath(real,13,27,16,23,16,18); p.setColor(Color.WHITE); path(real,13,27,29,27,26,23,26,18); path(real,13,27,16,23,16,18); real.drawArc(16,10,26,22,185,170,false,p); real.drawArc(18,29,24,32,0,180,false,p); break;
-            case "demo": fill.setColor(Color.rgb(25,202,255)); real.drawCircle(21,21,12,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,12,p); path(real,18,15,28,21,18,27,18,15); break;
+            case "incidents": fill.setColor(Color.rgb(255,54,90)); fillRect(real,13,10,29,32,2); p.setColor(Color.WHITE); rect(real,13,10,29,32,2); path(real,24,10,24,15,29,15); line(real,17,20,25,20); line(real,17,25,25,25); break;
+            case "gsm": fill.setColor(Color.rgb(40,124,255)); fillRect(real,14,8,28,34,3); p.setColor(Color.WHITE); rect(real,14,8,28,34,3); line(real,17,14,25,14); line(real,17,19,25,19); real.drawCircle(21,28,1.7f,p); break;
+            case "evacuation": fill.setColor(Color.rgb(40,124,255)); fillPath(real,10,32,21,10,32,32); p.setColor(Color.WHITE); path(real,10,32,21,10,32,32); line(real,21,10,21,32); line(real,13,32,29,32); break;
+            case "notifications": fill.setColor(Color.rgb(255,54,90)); fillPath(real,13,27,29,27,26,23,26,18); fillPath(real,13,27,16,23,16,18); p.setColor(Color.WHITE); path(real,13,27,29,27,26,23,26,18); path(real,13,27,16,23,16,18); real.drawArc(16,10,26,22,185,170,false,p); real.drawArc(18,29,24,32,0,180,false,p); break;
+            case "demo": fill.setColor(Color.rgb(40,124,255)); real.drawCircle(21,21,12,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,12,p); path(real,18,15,28,21,18,27,18,15); break;
             case "deployment": p.setColor(Color.rgb(0,238,210));real.drawCircle(21,17,8,p);path(real,14,22,21,35,28,22);real.drawCircle(21,17,2,p);break;
-            case "ai": p.setColor(Color.rgb(25,202,255));rect(real,12,12,30,30,2);rect(real,17,17,25,25,1);for(int n=16;n<=26;n+=5){line(real,n,7,n,12);line(real,n,30,n,35);line(real,7,n,12,n);line(real,30,n,35,n);}break;
-            case "users": fill.setColor(Color.rgb(25,202,255)); real.drawCircle(17,16,5,fill); real.drawCircle(28,17,3,fill); p.setColor(Color.WHITE); real.drawCircle(17,16,5,p); real.drawCircle(28,17,3,p); real.drawArc(8,23,26,35,180,180,false,p); real.drawArc(24,23,35,33,185,140,false,p); break;
-            case "account": fill.setColor(Color.rgb(25,202,255)); real.drawCircle(21,16,6,fill); p.setColor(Color.WHITE); real.drawCircle(21,16,6,p); real.drawArc(9,23,33,36,180,180,false,p); break;
-            case "lock": fill.setColor(Color.rgb(25,202,255)); fillRect(real,13,20,29,33,2); p.setColor(Color.WHITE); rect(real,13,20,29,33,2); real.drawArc(16,9,26,25,180,180,false,p); break;
-            default: fill.setColor(Color.rgb(25,202,255)); real.drawCircle(21,21,10,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,10,p); break;
+            case "ai": p.setColor(Color.rgb(40,124,255));rect(real,12,12,30,30,2);rect(real,17,17,25,25,1);for(int n=16;n<=26;n+=5){line(real,n,7,n,12);line(real,n,30,n,35);line(real,7,n,12,n);line(real,30,n,35,n);}break;
+            case "users": fill.setColor(Color.rgb(40,124,255)); real.drawCircle(17,16,5,fill); real.drawCircle(28,17,3,fill); p.setColor(Color.WHITE); real.drawCircle(17,16,5,p); real.drawCircle(28,17,3,p); real.drawArc(8,23,26,35,180,180,false,p); real.drawArc(24,23,35,33,185,140,false,p); break;
+            case "account": fill.setColor(Color.rgb(40,124,255)); real.drawCircle(21,16,6,fill); p.setColor(Color.WHITE); real.drawCircle(21,16,6,p); real.drawArc(9,23,33,36,180,180,false,p); break;
+            case "lock": fill.setColor(Color.rgb(40,124,255)); fillRect(real,13,20,29,33,2); p.setColor(Color.WHITE); rect(real,13,20,29,33,2); real.drawArc(16,9,26,25,180,180,false,p); break;
+            default: fill.setColor(Color.rgb(40,124,255)); real.drawCircle(21,21,10,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,10,p); break;
         }
         real.restoreToCount(save);
     }

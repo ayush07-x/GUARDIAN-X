@@ -1,14 +1,14 @@
 <resources>
 <style name="GuardianXTheme" parent="android:style/Theme.Material.NoActionBar">
     <item name="android:fontFamily">sans</item><item name="android:windowLightStatusBar">false</item>
-    <item name="android:statusBarColor">#020919</item><item name="android:navigationBarColor">#020919</item>
-    <item name="android:colorAccent">#00B1FF</item>
+    <item name="android:statusBarColor">@color/gx_black</item><item name="android:navigationBarColor">@color/gx_black</item>
+    <item name="android:colorAccent">@color/gx_blue</item>
     <item name="android:alertDialogTheme">@style/GuardianXAlertDialogTheme</item>
 </style>
 <style name="GuardianXAlertDialogTheme" parent="android:style/Theme.Material.Dialog.Alert">
-    <item name="android:windowBackground">#05142E</item>
-    <item name="android:colorAccent">#00B1FF</item>
-    <item name="android:textColorPrimary">#F0F5FF</item>
-    <item name="android:textColorSecondary">#9AB1CD</item>
+    <item name="android:windowBackground">@color/gx_navy</item>
+    <item name="android:colorAccent">@color/gx_blue</item>
+    <item name="android:textColorPrimary">@color/gx_white</item>
+    <item name="android:textColorSecondary">@color/gx_muted</item>
 </style>
 </resources>

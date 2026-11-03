@@ -1,12 +1,15 @@
 <resources>
-    <color name="gx_black">#050A18</color>
-    <color name="gx_navy">#0B1934</color>
+    <color name="gx_black">#070F20</color>
+    <color name="gx_navy">#0D1A30</color>
     <color name="gx_surface">#112449</color>
-    <color name="gx_blue">#4A89FF</color>
-    <color name="gx_blue_deep">#2765EE</color>
+    <color name="gx_blue">#287CFF</color>
+    <color name="gx_blue_secondary">#4A89FF</color>
+    <color name="gx_blue_deep">#1F5ECF</color>
     <color name="gx_red">#FF365A</color>
-    <color name="gx_stroke">#203B69</color>
-    <color name="gx_white">#F0F5FF</color>
-    <color name="gx_muted">#9AB1CD</color>
+    <color name="gx_stroke">#34476A</color>
+    <color name="gx_white">#F5F7FB</color>
+    <color name="gx_muted">#AFC1DA</color>
     <color name="gx_safe">#51DEB0</color>
+    <color name="gx_warning">#F5B74F</color>
+    <color name="gx_critical">#D92045</color>
 </resources>
