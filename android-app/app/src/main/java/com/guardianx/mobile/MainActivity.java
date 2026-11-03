@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
     static final String EMULATOR_URL="http://10.0.2.2:8000";
     
     // Shared GUARDIAN-X palette — matches the web App Center tokens.
-    int blue=Color.rgb(40,124,255), red=Color.rgb(255,54,90), white=Color.rgb(245,247,251), muted=Color.rgb(181,194,215), bg=Color.rgb(7,15,32);
+    int blue=Color.rgb(59,130,255), red=Color.rgb(255,54,90), white=Color.rgb(245,247,251), muted=Color.rgb(181,194,215), bg=Color.rgb(7,15,32);
     int gxPanel=Color.rgb(17,36,73), gxStroke=Color.rgb(69,80,105), gxMint=Color.rgb(81,222,176);
 
     @Override public void onCreate(Bundle b){ super.onCreate(b); getWindow().setStatusBarColor(bg); getWindow().setNavigationBarColor(bg);

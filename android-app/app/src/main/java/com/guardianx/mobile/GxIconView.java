@@ -92,7 +92,7 @@ public class GxIconView extends View {
     private void fillRect(Canvas c,float l,float t,float r,float b,float rad){c.drawRoundRect(l,t,r,b,rad,rad,fill);}
     private void path(Canvas c,float... xy){Path path=new Path();path.moveTo(xy[0],xy[1]);for(int i=2;i+1<xy.length;i+=2)path.lineTo(xy[i],xy[i+1]);c.drawPath(path,p);}
     private void fillPath(Canvas c,float... xy){Path path=new Path();path.moveTo(xy[0],xy[1]);for(int i=2;i+1<xy.length;i+=2)path.lineTo(xy[i],xy[i+1]);c.drawPath(path,fill);}
-    private int accent(){return type.equals("incidents") || type.equals("notifications") ? Color.rgb(255,54,90) : Color.rgb(40,124,255);}
+    private int accent(){return type.equals("incidents") || type.equals("notifications") ? Color.rgb(255,54,90) : Color.rgb(59,130,255);}
     @Override protected void onDraw(Canvas real){
         super.onDraw(real);
         if(polished!=null){float scale=Math.min(getWidth()/(float)polished.getWidth(),getHeight()/(float)polished.getHeight()),w=polished.getWidth()*scale,h=polished.getHeight()*scale;destinationRect.set((getWidth()-w)/2,(getHeight()-h)/2,(getWidth()+w)/2,(getHeight()+h)/2);real.drawBitmap(polished,null,destinationRect,bitmapPaint);return;}
@@ -151,16 +151,16 @@ public class GxIconView extends View {
             case "live": fillPath(real,10,20,21,10,32,20); fillRect(real,12,19,30,32,2); p.setColor(Color.rgb(234,243,255)); path(real,10,20,21,10,32,20); rect(real,12,19,30,32,2); line(real,19,32,19,24); break;
             case "health": fill.setColor(Color.rgb(85,210,255)); real.drawCircle(21,21,11.5f,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,12,p); path(real,11,22,17,22,20,15,23,28,27,20,32,20); break;
             case "incidents": fill.setColor(Color.rgb(255,54,90)); fillRect(real,13,10,29,32,2); p.setColor(Color.WHITE); rect(real,13,10,29,32,2); path(real,24,10,24,15,29,15); line(real,17,20,25,20); line(real,17,25,25,25); break;
-            case "gsm": fill.setColor(Color.rgb(40,124,255)); fillRect(real,14,8,28,34,3); p.setColor(Color.WHITE); rect(real,14,8,28,34,3); line(real,17,14,25,14); line(real,17,19,25,19); real.drawCircle(21,28,1.7f,p); break;
-            case "evacuation": fill.setColor(Color.rgb(40,124,255)); fillPath(real,10,32,21,10,32,32); p.setColor(Color.WHITE); path(real,10,32,21,10,32,32); line(real,21,10,21,32); line(real,13,32,29,32); break;
+            case "gsm": fill.setColor(Color.rgb(59,130,255)); fillRect(real,14,8,28,34,3); p.setColor(Color.WHITE); rect(real,14,8,28,34,3); line(real,17,14,25,14); line(real,17,19,25,19); real.drawCircle(21,28,1.7f,p); break;
+            case "evacuation": fill.setColor(Color.rgb(59,130,255)); fillPath(real,10,32,21,10,32,32); p.setColor(Color.WHITE); path(real,10,32,21,10,32,32); line(real,21,10,21,32); line(real,13,32,29,32); break;
             case "notifications": fill.setColor(Color.rgb(255,54,90)); fillPath(real,13,27,29,27,26,23,26,18); fillPath(real,13,27,16,23,16,18); p.setColor(Color.WHITE); path(real,13,27,29,27,26,23,26,18); path(real,13,27,16,23,16,18); real.drawArc(16,10,26,22,185,170,false,p); real.drawArc(18,29,24,32,0,180,false,p); break;
-            case "demo": fill.setColor(Color.rgb(40,124,255)); real.drawCircle(21,21,12,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,12,p); path(real,18,15,28,21,18,27,18,15); break;
+            case "demo": fill.setColor(Color.rgb(59,130,255)); real.drawCircle(21,21,12,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,12,p); path(real,18,15,28,21,18,27,18,15); break;
             case "deployment": p.setColor(Color.rgb(0,238,210));real.drawCircle(21,17,8,p);path(real,14,22,21,35,28,22);real.drawCircle(21,17,2,p);break;
-            case "ai": p.setColor(Color.rgb(40,124,255));rect(real,12,12,30,30,2);rect(real,17,17,25,25,1);for(int n=16;n<=26;n+=5){line(real,n,7,n,12);line(real,n,30,n,35);line(real,7,n,12,n);line(real,30,n,35,n);}break;
-            case "users": fill.setColor(Color.rgb(40,124,255)); real.drawCircle(17,16,5,fill); real.drawCircle(28,17,3,fill); p.setColor(Color.WHITE); real.drawCircle(17,16,5,p); real.drawCircle(28,17,3,p); real.drawArc(8,23,26,35,180,180,false,p); real.drawArc(24,23,35,33,185,140,false,p); break;
-            case "account": fill.setColor(Color.rgb(40,124,255)); real.drawCircle(21,16,6,fill); p.setColor(Color.WHITE); real.drawCircle(21,16,6,p); real.drawArc(9,23,33,36,180,180,false,p); break;
-            case "lock": fill.setColor(Color.rgb(40,124,255)); fillRect(real,13,20,29,33,2); p.setColor(Color.WHITE); rect(real,13,20,29,33,2); real.drawArc(16,9,26,25,180,180,false,p); break;
-            default: fill.setColor(Color.rgb(40,124,255)); real.drawCircle(21,21,10,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,10,p); break;
+            case "ai": p.setColor(Color.rgb(59,130,255));rect(real,12,12,30,30,2);rect(real,17,17,25,25,1);for(int n=16;n<=26;n+=5){line(real,n,7,n,12);line(real,n,30,n,35);line(real,7,n,12,n);line(real,30,n,35,n);}break;
+            case "users": fill.setColor(Color.rgb(59,130,255)); real.drawCircle(17,16,5,fill); real.drawCircle(28,17,3,fill); p.setColor(Color.WHITE); real.drawCircle(17,16,5,p); real.drawCircle(28,17,3,p); real.drawArc(8,23,26,35,180,180,false,p); real.drawArc(24,23,35,33,185,140,false,p); break;
+            case "account": fill.setColor(Color.rgb(59,130,255)); real.drawCircle(21,16,6,fill); p.setColor(Color.WHITE); real.drawCircle(21,16,6,p); real.drawArc(9,23,33,36,180,180,false,p); break;
+            case "lock": fill.setColor(Color.rgb(59,130,255)); fillRect(real,13,20,29,33,2); p.setColor(Color.WHITE); rect(real,13,20,29,33,2); real.drawArc(16,9,26,25,180,180,false,p); break;
+            default: fill.setColor(Color.rgb(59,130,255)); real.drawCircle(21,21,10,fill); p.setColor(Color.WHITE); real.drawCircle(21,21,10,p); break;
         }
         real.restoreToCount(save);
     }

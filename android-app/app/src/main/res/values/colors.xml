@@ -2,9 +2,9 @@
     <color name="gx_black">#070F20</color>
     <color name="gx_navy">#0D1A30</color>
     <color name="gx_surface">#112449</color>
-    <color name="gx_blue">#287CFF</color>
+    <color name="gx_blue">#3B82FF</color>
     <color name="gx_blue_secondary">#4A89FF</color>
-    <color name="gx_blue_deep">#1F5ECF</color>
+    <color name="gx_blue_deep">#1D4ED8</color>
     <color name="gx_red">#FF365A</color>
     <color name="gx_stroke">#34476A</color>
     <color name="gx_white">#F5F7FB</color>
