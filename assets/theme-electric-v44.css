@@ -1,0 +1,132 @@
+/* GUARDIAN-X V44.1 — accessible electric-blue primary / Guardian-X red identity.
+   Appearance only. Critical state, billing warning, success and sensor data remain semantic.
+   Loaded last so older V30–V43 styles cannot silently override this palette. */
+:root {
+  color-scheme: dark;
+  --bg: #070F20;
+  --panel: #0D1A30;
+  --panel2: #112449;
+  --line: #34476A;
+  --text: #F5F7FB;
+  --muted: #AFC1DA;
+  --blue: #3B82FF;
+  --blue2: #4A89FF;
+  --red: #FF365A;
+  --amber: #F5B74F;
+  --green: #51DEB0;
+  --gx-electric: #3B82FF;
+  --gx-brand-red: #FF365A;
+  --gx-critical: #D92045;
+  --gx34-cyan: #80B6FF;
+  --gx34-ink: #F5F7FB;
+  --gx34-muted: #AFC1DA;
+  --gx34-line: #34476A;
+  --gx34-surface: #112449;
+  --gx38-blue: #80B6FF;
+  --gx38-muted: #AFC1DA;
+  --gx38-line: #34476A;
+  --gx-glow: rgba(59,130,255,.16);
+  --gx-red-glow: rgba(255,54,90,.12);
+}
+body {
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 10% -8%, rgba(59,130,255,.17), transparent 38%),
+    radial-gradient(ellipse at 95% 14%, rgba(255,54,90,.075), transparent 31%),
+    linear-gradient(165deg, #070F20, #0D1A30 52%, #070F20);
+}
+.gx-sidebar, .settings-drawer {
+  background: linear-gradient(180deg, #0D1A30, #070F20);
+  border-color: #34476A;
+}
+.topbar { border-bottom-color: #34476A; }
+.gx-command-search, .gx34-card, .gx39-panel, .gx38-card,
+.gx34-school-card, .gx34-device, .gx42-tool-group, .gx38-stat {
+  background-color: #112449;
+  border-color: #34476A;
+}
+.brand-live-label { border-color: rgba(59,130,255,.28); }
+.brand-live-dot { box-shadow: 0 0 9px rgba(81,222,176,.3); }
+.gx-nav button.selected {
+  background: linear-gradient(110deg, #173A71, #112449) !important;
+  border-color: #3B82FF !important;
+  color: #F5F7FB !important;
+  box-shadow: inset 3px 0 #3B82FF !important;
+}
+.gx-nav button.selected .gx34-nav-symbol { color: #83B6FF; }
+.gx34-tabs .gx34-tab[aria-current="page"] {
+  color: #E8F1FF;
+  box-shadow: inset 0 -2px #3B82FF;
+}
+.gx34-workbench .gx34-primary, .gx34-dialog .gx34-primary,
+.primary-settings-btn {
+  color: #fff;
+  border-color: #3F8BFF;
+  background: linear-gradient(115deg, #3B82FF, #1D4ED8);
+  box-shadow: 0 4px 15px rgba(59,130,255,.12);
+}
+.gx34-workbench .gx34-primary:hover, .gx34-dialog .gx34-primary:hover,
+.primary-settings-btn:hover {
+  color: #fff;
+  border-color: #83B6FF;
+  background: linear-gradient(115deg, #408BFF, #3B82FF);
+}
+:is(.gx34-workbench,.gx34-dialog,#gx38Billing,.gx38-dialog)
+  :is(button,input,select,textarea):focus-visible {
+  outline: 2px solid #83B6FF;
+  outline-offset: 3px;
+}
+.gx34-hero, .gx39-welcome, .gx42-workspace-hero {
+  border-color: #45638F !important;
+  background:
+    radial-gradient(ellipse at 96% 4%, rgba(255,54,90,.12), transparent 44%),
+    linear-gradient(112deg, #193968, #112449 57%, #251C34) !important;
+}
+.gx39-welcome { box-shadow: inset 4px 0 #3B82FF, inset -2px 0 rgba(255,54,90,.5); }
+.gx42-workspace-hero { box-shadow: inset 4px 0 #3B82FF; }
+.gx34-hero-actions button, .gx34-workbench .gx34-tab[aria-current="page"] {
+  border-color: #3D6EA9;
+}
+.gx34-workbench .gx34-metric,
+#gxOperations .gx39-sensor,
+.gx39-node, .gx42-tool-group {
+  background: linear-gradient(145deg, #142B50, #0D1A30) !important;
+  border-color: #34476A;
+}
+/* Normal selection stays blue, even for flame/smoke data. Red means real danger. */
+#gxOperations .gx39-sensor[aria-pressed="true"],
+#gxOperations .gx39-sensor[data-metric="flame"][aria-pressed="true"],
+#gxOperations .gx39-sensor[data-metric="smoke"][aria-pressed="true"],
+.gx39-node[aria-pressed="true"] {
+  border-color: #4A89FF !important;
+  background: linear-gradient(140deg, #1C416F, #142B50) !important;
+  box-shadow: inset 0 3px #3B82FF, 0 7px 19px rgba(0,0,0,.18) !important;
+}
+#gxOperations .gx39-sensor.gx42-detected,
+#gxOperations .gx39-sensor.gx42-detected[aria-pressed="true"] {
+  border-color: #FF365A !important;
+  background: linear-gradient(145deg, #3D1D33, #25172A) !important;
+  box-shadow: inset 0 3px #FF365A, 0 7px 20px rgba(255,54,90,.1) !important;
+}
+.gx39-chart-line, #gx39Chart[data-metric="smoke"] .gx39-chart-line,
+#gx39Chart[data-metric="flame"] .gx39-chart-line { stroke: #4A89FF; }
+.gx39-chart-point, #gx39Chart[data-metric="smoke"] .gx39-chart-point,
+#gx39Chart[data-metric="flame"] .gx39-chart-point { fill: #A1C6FF; }
+.gx34-workbench .gx34-attention-dot { color: #F5B74F; }
+.gx38-reminder, .gx41-renewal { border-color: rgba(245,183,79,.56); }
+.gx41-action.danger, .gx-response-banner.danger,
+body.gx41-emergency .gx41-action.danger {
+  border-color: #FF365A;
+}
+.gx41-action.danger button { background: #B72840; border-color: #FF8291; }
+.gx42-tool-group[data-group="response"]>header {
+  background: linear-gradient(110deg, #233B61, #282037);
+}
+/* Do not recolor actual warnings, emergencies or verified green health states blue. */
+:is(.gx41-error,.gx39-fault,.gx39-badge[data-state="OFFLINE"],
+.gx39-badge[data-state="REVOKED"]) { color: #F5B74F; }
+button { -webkit-tap-highlight-color: rgba(59,130,255,.12); }
+@media (prefers-reduced-motion: reduce) {
+  .gx-nav button.selected, .gx34-workbench .gx34-primary,
+  .primary-settings-btn { transition: none !important; }
+}

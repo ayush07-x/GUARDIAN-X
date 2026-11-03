@@ -1,0 +1,27 @@
+/* Contract checks for the additive V44.1 red/blue palette; node tests/check_theme_v44_1.cjs */
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const css=read('assets/theme-electric-v44.css');
+const html=read('index.html');
+const colors=read('android-app/app/src/main/res/values/colors.xml');
+const theme=read('android-app/app/src/main/res/values/themes.xml');
+const main=read('android-app/app/src/main/java/com/guardianx/mobile/MainActivity.java');
+const icons=read('android-app/app/src/main/java/com/guardianx/mobile/GxIconView.java');
+assert.match(css,/--gx-electric:\s*#3B82FF/i,'electric blue should be primary');
+assert.match(css,/--gx-brand-red:\s*#FF365A/i,'Guardian-X red identity should be preserved');
+assert.match(css,/--amber:\s*#F5B74F/i,'renewal warnings remain amber');
+assert.match(css,/\.gx41-action\.danger/,'critical incidents need a distinct red style');
+assert.match(css,/\.gx39-sensor\.gx42-detected/,'sensor alerts must use red');
+assert.match(html,/assets\/theme-electric-v44\.css\?v=44\.1/);
+assert(html.indexOf('assets/theme-electric-v44.css')>html.indexOf('assets/customer-ux-v43.css'),'theme must load after all existing CSS');
+assert.match(html,/assets\/guardian-x-brand-v31\.png/,'the original shield asset must remain referenced');
+assert.match(colors,/<color name="gx_blue">#3B82FF<\/color>/);
+assert.match(colors,/<color name="gx_red">#FF365A<\/color>/);
+assert.match(colors,/<color name="gx_warning">#F5B74F<\/color>/);
+assert.match(theme,/<item name="android:colorAccent">@color\/gx_blue<\/item>/);
+assert.match(main,/int blue=Color\.rgb\(40,124,255\), red=Color\.rgb\(255,54,90\)/);
+assert.match(icons,/Color\.rgb\(40,124,255\)/);
+assert.match(icons,/Color\.rgb\(255,54,90\)/);
+console.log('PASS V44.1 electric blue / Guardian-X red visual contract');
