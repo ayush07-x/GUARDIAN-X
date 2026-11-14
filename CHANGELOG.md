@@ -7,7 +7,7 @@ This file tracks repository source/release status. A pull request, branch or dra
 - Refresh the root README to describe the actual V43 baseline on `main`, the multi-surface architecture and safety limitations.
 - Add a documentation index, contributor workflow and release/status changelog.
 - Add pull request guidance for implementation scope, evidence, security and safety impact.
-- Add an initial GitHub Actions workflow on the audit PR branch; it has not yet been observed executing and is not a passing/required check.
+- Add an initial GitHub Actions workflow. Its first execution exposed missing PDF font assets, a brittle spatial DOM assertion and a Gradle wrapper permission issue; follow-up runs are pending and CI is not green yet.
 - Record V44.1 theme work as draft/unreleased until its tests, browser review and Android build are evidenced and the PR is merged.
 
 ## V43 — Clear Customer Experience
