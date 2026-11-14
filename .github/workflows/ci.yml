@@ -72,4 +72,6 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Build Android debug APK
         working-directory: android-app
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
