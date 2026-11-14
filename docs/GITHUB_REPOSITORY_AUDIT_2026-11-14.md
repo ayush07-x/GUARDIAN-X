@@ -57,6 +57,12 @@ PR #1: [V44.1: Electric Blue primary + Guardian-X Red identity (Android & Web)](
 6. **P2 — Release discipline:** version tags, changelog, SBOM/dependency review, reproducible builds, rollback instructions and release evidence.
 7. **P2 — Product polish:** reconcile V44.1 design tokens, complete responsive/visual accessibility checks and keep all UI status values honest (unknown/stale/unverified when evidence is absent).
 
+## Follow-up changes on the audit branch
+
+- Added `.github/workflows/ci.yml` with separate Python backend tests, Node DOM regression suites and Android debug-build jobs, triggered for pull requests to `main`, pushes to `main`, and manual dispatch.
+- The workflow file was fetched back from the branch to verify that the commit contains the intended YAML text.
+- The Actions runs endpoint still returned zero runs after this branch update. Therefore the workflow has **not** been observed executing; its YAML and commands still need validation by a real GitHub Actions run. Do not treat CI as passing or as a required branch check yet.
+
 ## Verification status
 
 - GitHub metadata, branch state, repository tree, selected source/configuration files and PR #1 inspected.
