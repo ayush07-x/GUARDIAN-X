@@ -1,0 +1,38 @@
+name: Safety or security concern
+description: Report a potential safety, reliability, privacy or security risk.
+title: "[Safety/Security]: "
+labels: ["safety", "security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include live credentials, personal data, private incident images or exploitable secret values. For exposed credentials, rotate/revoke them immediately and follow SECURITY.md.
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risk description
+      description: Describe the failure mode and potentially affected components.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Initial priority
+      options:
+        - P0 - Potential emergency response or unauthorized access impact
+        - P1 - Significant reliability, security or privacy impact
+        - P2 - Other risk or hardening opportunity
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence and reproduction
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Temporary mitigation and required verification
+    validations:
+      required: true
