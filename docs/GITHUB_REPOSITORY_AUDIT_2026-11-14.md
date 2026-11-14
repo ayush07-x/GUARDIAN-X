@@ -62,7 +62,8 @@ PR #1: [V44.1: Electric Blue primary + Guardian-X Red identity (Android & Web)](
 - Added `.github/workflows/ci.yml` with separate Python backend tests, Node DOM regression suites and Android debug-build jobs, triggered for pull requests to `main`, pushes to `main`, and manual dispatch.
 - The workflow file was fetched back from the branch to verify that the commit contains the intended YAML text.
 - The Android runner step explicitly sets executable permission on `gradlew` because the repository stores that script with Git mode `100644`.
-- The Actions runs endpoint still returned zero runs after this branch update. Therefore the workflow has **not** been observed executing; its YAML and commands still need validation by a real GitHub Actions run. Do not treat CI as passing or as a required branch check yet.
+- GitHub Actions was subsequently triggered on the audit branch. The first observed run exposed real issues: backend tests reported 106 passed / 5 failed because the repository does not contain `assets/fonts/GuardianSans.ttf` and `GuardianSans-Bold.ttf`; the web DOM suite exposed a CSS aspect-ratio serialization assertion in `tests/check_spatial_v37.cjs`; Android initially failed because `android-app/gradlew` is stored with mode `100644` and was not executable. These findings are recorded separately; see [Issue #4](https://github.com/ayush07-x/GUARDIAN-X/issues/4) for the missing PDF font assets.
+- The workflow now runs on `main`, `audit/**` and `feature/**` pushes. The Android step adds `chmod +x gradlew`, and the spatial test normalizes whitespace in the CSS aspect-ratio value. Follow-up runs are pending/in progress; until a final run completes successfully, CI remains **not green** and must not be made a required branch check.
 
 ## Verification status
 
@@ -70,5 +71,6 @@ PR #1: [V44.1: Electric Blue primary + Guardian-X Red identity (Android & Web)](
 - No code was changed on `main`.
 - No product behavior was modified by this audit.
 - Repository documentation was refreshed on the audit branch: root README, changelog, contributor guide, documentation index, pull request template, structured bug/feature/safety issue templates and deployment/commissioning checklist.
+- CI exposed the missing report font assets and a brittle DOM assertion; the DOM assertion was corrected on this branch, while the font issue remains open as Issue #4. A later Android run is required to confirm the wrapper permission correction.
 - No local test/build/hardware claims are made.
 - Branch protection/ruleset configuration was not changed; GitHub's rulesets read endpoint returned a plan/permission-related 403 response in this connection.
